@@ -524,7 +524,7 @@ body.has-cart .wa-float{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .field{display:flex;flex-direction:column;gap:6px;border:0}
 .field > span,.field legend{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
 .field i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink-3)}
-.field input[type=text],.field textarea{
+.field input[type=text],.field input[type=tel],.field input[type=date],.field select,.field textarea{
   width:100%;padding:13px 16px;border-radius:var(--r-s);border:1.5px solid var(--line);background:var(--card);font-size:16px;outline:none;resize:none;transition:border-color .2s;
 }
 .field input:focus,.field textarea:focus{border-color:var(--ink)}
@@ -841,3 +841,24 @@ button.fcard-img{display:block;width:100%;padding:0;border:0;cursor:zoom-in;font
 .dulce .step{background:var(--red);color:#fff}
 .dulce .link-arrow{color:var(--gold-2)}
 .dulce .encargo{background:rgba(255,240,220,.04)}
+
+/* ---------- Tangelo ---------- */
+.tangelo{--tg:#E5652B;background:linear-gradient(180deg,var(--bg) 0,#FCEBDD 100%)}
+.tangelo .kicker{color:var(--tg)}
+.tangelo h2 em{color:var(--tg)}
+.tg-gal{max-width:var(--max);margin:0 auto 28px;padding:0 var(--gut);display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tg-gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-m);box-shadow:var(--sh-1)}
+.tg-grid{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.tg-info h3,.tg-form h3{font-size:1.5rem;margin-bottom:10px}
+.tg-info p{margin-bottom:12px;color:var(--ink-2)}
+.tg-sabores{font-weight:600;color:var(--ink)!important}
+.tg-contacto a{color:var(--tg);font-weight:700}
+.tg-form{background:var(--card);border-radius:var(--r-l);padding:22px;box-shadow:var(--sh-2);display:grid;gap:12px}
+.tg-form select,.tg-form input[type=date]{width:100%}
+.tg-opt{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--ink-2)}
+.tg-form .btn{width:100%;justify-content:center}
+@media (max-width:860px){
+  .tg-gal{grid-template-columns:repeat(5,70%);overflow-x:auto;scroll-snap-type:x mandatory}
+  .tg-gal img{scroll-snap-align:start}
+  .tg-grid{grid-template-columns:1fr}
+}

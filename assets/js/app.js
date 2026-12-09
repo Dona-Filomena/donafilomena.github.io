@@ -18,6 +18,16 @@
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const toMin = hm => { const [h, m] = hm.split(":").map(Number); return h * 60 + m; };
   const hm = min => { const m = ((min % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+  const telOk = t => String(t).replace(/\D/g, "").length >= 8;
+  // Guarda pedido + cliente en la planilla (Apps Script). No bloquea el WhatsApp.
+  const registrar = datos => {
+    if (typeof REGISTRO_URL === "undefined" || !REGISTRO_URL) return;
+    try {
+      const body = JSON.stringify({ ...datos, fecha: new Date().toISOString(), pagina: location.href });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(REGISTRO_URL, new Blob([body], { type: "text/plain" }))))
+        fetch(REGISTRO_URL, { method: "POST", mode: "no-cors", body, keepalive: true });
+    } catch {}
+  };
   const waLink = (num, txt) => `https://wa.me/${num}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
   // "Empanada de horno" + "Pino": los nombres se repiten entre categorías
   const nombreItem = it => {
@@ -365,8 +375,10 @@
     const delivery = state.modo === "delivery";
     if (delivery && !state.zona) return marcarError($("#zonaChoice"), "Elige el sector del despacho");
     if (!nombre) return marcarError($("#fNombre"), "Escribe tu nombre");
+    const tel = $("#fTel").value.trim();
+    if (!telOk(tel)) return marcarError($("#fTel"), "Escribe tu WhatsApp");
     if (delivery && !dir) return marcarError($("#fDir"), "Falta la dirección de despacho");
-    store.set("df-cliente", { nombre, dir });
+    store.set("df-cliente", { nombre, dir, tel });
 
     const pend = L.filter(l => l.it.precio == null).length;
     let m = `¡Hola ${LOCAL.nombre}! 👋 Quiero hacer un pedido:\n\n`;
@@ -380,6 +392,13 @@
     if (nota) m += `*Comentarios:* ${nota}\n`;
     m += `\n_Pedido armado en la web. Quedo atento/a a la confirmación._`;
 
+    registrar({
+      local: LOCAL.nombre, nombre, tel, dir, pago, nota,
+      entrega: delivery ? "Delivery" : "Retiro",
+      productos: L.map(({ it, q }) => `${q} x ${nombreItem(it)}`).join(", "),
+      cantidad: L.reduce((a, l) => a + l.q, 0), total: total(),
+      acepta: $("#fAcepta").checked
+    });
     const url = waLink(LOCAL.whatsapp, m);
     const w = window.open(url, "_blank", "noopener");
     if (!w) location.href = url;
@@ -429,6 +448,40 @@
   function toast(msg) {
     const t = $("#toast"); t.textContent = msg; t.classList.add("on");
     clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200);
+  }
+
+  /* ---------- Tangelo: encargo de tortas ---------- */
+  function initTangelo() {
+    if (typeof TANGELO === "undefined" || !$("#tgForm")) return;
+    $("#tgSabores").textContent = TANGELO.sabores.join(" · ");
+    $("#tgSabor").innerHTML = TANGELO.sabores.map(x => `<option>${esc(x)}</option>`).join("");
+    const f = $("#tgFecha"), d = new Date(); d.setDate(d.getDate() + 1);
+    f.min = d.toISOString().slice(0, 10);
+    const c = store.get("df-cliente", {});
+    if (c.nombre) $("#tgNombre").value = c.nombre;
+    if (c.tel) $("#tgTel").value = c.tel;
+    if (c.dir) $("#tgDir").value = c.dir;
+    $("#tgModo").addEventListener("change", () => { $("#tgDirField").hidden = $('input[name="tgmodo"]:checked').value !== "Delivery"; });
+    $("#tgForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const sabor = $("#tgSabor").value, tam = $('input[name="tgtam"]:checked').value, fecha = f.value;
+      const modo = $('input[name="tgmodo"]:checked').value, dir = $("#tgDir").value.trim();
+      const nombre = $("#tgNombre").value.trim(), tel = $("#tgTel").value.trim(), nota = $("#tgNota").value.trim();
+      if (!fecha) return marcarError(f, "Elige el día de entrega");
+      if (modo === "Delivery" && !dir) return marcarError($("#tgDir"), "Falta la dirección de despacho");
+      if (!nombre) return marcarError($("#tgNombre"), "Escribe tu nombre");
+      if (!telOk(tel)) return marcarError($("#tgTel"), "Escribe tu WhatsApp");
+      store.set("df-cliente", { ...store.get("df-cliente", {}), nombre, tel, dir: dir || c.dir || "" });
+      const fechaTxt = new Date(fecha + "T12:00").toLocaleDateString("es-CL", { weekday: "long", day: "numeric", month: "long" });
+      let m = `¡Hola Tangelo! 🎂 Quiero encargar una torta:\n\n*Sabor:* ${sabor}\n*Tamaño:* ${tam}\n*Para el:* ${fechaTxt}\n*Entrega:* ${modo}\n`;
+      if (modo === "Delivery") m += `*Dirección:* ${dir}\n`;
+      if (nota) m += `*Mensaje en la torta:* ${nota}\n`;
+      m += `*Nombre:* ${nombre}\n*WhatsApp:* ${tel}\n\n_Encargo hecho en la web. Quedo atento/a al precio y la confirmación._`;
+      registrar({ local: "Tangelo", nombre, tel, dir, entrega: modo, productos: `Torta ${sabor} (${tam})`, cantidad: 1, total: "", fechaEntrega: fecha, nota, acepta: $("#tgAcepta").checked });
+      const url = waLink(TANGELO.whatsapp, m);
+      const w = window.open(url, "_blank", "noopener");
+      if (!w) location.href = url;
+    });
   }
 
   /* ---------- eventos ---------- */
@@ -515,6 +568,7 @@
   /* ---------- inicio ---------- */
   const cli = store.get("df-cliente", {});
   if (cli.nombre) $("#fNombre").value = cli.nombre;
+  if (cli.tel) $("#fTel").value = cli.tel;
   if (cli.dir) $("#fDir").value = cli.dir;
   $("#yr").textContent = new Date().getFullYear();
   // portada: fotos que se van alternando
@@ -541,6 +595,7 @@
   renderMenu();
   renderDulce();
   renderUbic(ubicLocal);
+  initTangelo();
   renderCart();
   onScroll();
   setInterval(() => { renderHH(); renderHeroStatus(); renderLocales(); renderUbic(ubicLocal); }, 60000);

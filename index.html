@@ -71,6 +71,7 @@
     <a href="#carta">Carta</a>
     <a href="#locales">Locales</a>
     <a href="#dulce">Postres & Tragos</a>
+    <a href="#tangelo">Tangelo</a>
     <a href="#instagram">Instagram</a>
     <a href="#ubicacion">Contacto</a>
   </nav>
@@ -89,6 +90,7 @@
   <a href="#carta">Carta</a>
   <a href="#locales">Locales</a>
   <a href="#dulce">Postres & Tragos</a>
+  <a href="#tangelo">Tangelo</a>
   <a href="#instagram">Instagram</a>
   <a href="#ubicacion">Contacto</a>
 </div>
@@ -182,7 +184,7 @@
       <p>Copas de tres leches y tiramisú, panqueque celestino, café de grano y helados. El plan perfecto después de la playa.</p>
       <ul class="leaders" id="listaPostres"><!-- render JS --></ul>
       <a href="#carta" class="link-arrow" data-goto-cat="postres">Ver todos los postres</a>
-      <p class="encargo"><b>Tortas enteras por encargo</b> para 15, 20 y hasta 30 personas: amor, chocolate especial, moka, tres leches, 7 sabores y más. <a href="https://wa.me/56999780334?text=Hola%2C%20quiero%20encargar%20una%20torta%20entera" target="_blank" rel="noopener">Encargar por WhatsApp</a></p>
+      <p class="encargo"><b>Tortas enteras por encargo</b> para 15, 20 y hasta 30 personas: amor, chocolate especial, moka, tres leches, 7 sabores y más. <a href="#tangelo">Encárgala en Tangelo</a></p>
     </div>
   </article>
 
@@ -199,6 +201,56 @@
       <a href="#carta" class="link-arrow" data-goto-cat="cocteles">Ver la barra completa</a>
     </div>
   </article>
+</section>
+
+<!-- TANGELO · pastelería del grupo -->
+<section class="sec tangelo" id="tangelo">
+  <div class="sec-head">
+    <p class="kicker">Tangelo · Pastelería &amp; Cafetería</p>
+    <h2>Tortas y dulces <em>hechos con amor</em> en la Península</h2>
+    <p class="sec-sub">Nuestra pastelería, al lado de Doña Filomena. Línea tradicional y <b>sin azúcar</b>, café de grano y tortas enteras por encargo con delivery o retiro.</p>
+  </div>
+  <div class="tg-gal">
+    <img src="assets/img/tangelo/mil-hojas.webp" alt="Porción de torta mil hojas frambuesa de Tangelo" loading="lazy" width="516" height="620">
+    <img src="assets/img/tangelo/torta-mango.webp" alt="Torta entera de mango de Tangelo" loading="lazy" width="516" height="516">
+    <img src="assets/img/tangelo/favoritos.webp" alt="Alfajores y dulces favoritos de Tangelo" loading="lazy" width="733" height="917">
+    <img src="assets/img/tangelo/torta-frutos-rojos.webp" alt="Torta de frutos rojos de Tangelo" loading="lazy" width="516" height="516">
+    <img src="assets/img/tangelo/latte.webp" alt="Latte en la terraza de Tangelo" loading="lazy" width="733" height="917">
+  </div>
+  <div class="tg-grid">
+    <div class="tg-info">
+      <h3>Sabores de torta</h3>
+      <p class="tg-sabores" id="tgSabores"><!-- render JS --></p>
+      <p>Tamaños para <b>15, 20 y 30 personas</b>. Pide con anticipación, sobre todo en fechas especiales.</p>
+      <p><a href="#carta" class="link-arrow" data-goto-cat="postres">Pedir porciones, postres y café</a></p>
+      <p class="tg-contacto">WhatsApp Tangelo <a id="tgWaLink" href="https://wa.me/56934120495" target="_blank" rel="noopener">+56 9 3412 0495</a> · <a href="https://www.instagram.com/tangelo.iquique/" target="_blank" rel="noopener">@tangelo.iquique</a></p>
+    </div>
+    <form class="tg-form" id="tgForm" novalidate>
+      <h3>Encarga tu torta</h3>
+      <label class="field"><span>Sabor</span><select id="tgSabor"></select></label>
+      <fieldset class="field"><legend>Tamaño</legend>
+        <div class="choice" id="tgTam">
+          <label><input type="radio" name="tgtam" value="15 personas" checked><span>15 pers.</span></label>
+          <label><input type="radio" name="tgtam" value="20 personas"><span>20 pers.</span></label>
+          <label><input type="radio" name="tgtam" value="30 personas"><span>30 pers.</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span>¿Para qué día?</span><input type="date" id="tgFecha" required></label>
+      <fieldset class="field"><legend>Entrega</legend>
+        <div class="choice" id="tgModo">
+          <label><input type="radio" name="tgmodo" value="Retiro en Tangelo" checked><span>🛍️ Retiro</span></label>
+          <label><input type="radio" name="tgmodo" value="Delivery"><span>🛵 Delivery</span></label>
+        </div>
+      </fieldset>
+      <label class="field" id="tgDirField" hidden><span>Dirección de despacho</span><input type="text" id="tgDir" autocomplete="street-address" placeholder="Calle, número, depto"></label>
+      <label class="field"><span>Tu nombre</span><input type="text" id="tgNombre" autocomplete="name" required></label>
+      <label class="field"><span>Tu WhatsApp</span><input type="tel" id="tgTel" autocomplete="tel" placeholder="+56 9 1234 5678" required></label>
+      <label class="field"><span>Mensaje en la torta <i>(opcional)</i></span><input type="text" id="tgNota" placeholder="Feliz cumpleaños Sofi"></label>
+      <label class="tg-opt"><input type="checkbox" id="tgAcepta" checked> Quiero recibir promociones de Tangelo por WhatsApp</label>
+      <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar encargo por WhatsApp</button>
+      <p class="hint">Tangelo te confirma precio, disponibilidad y hora de entrega.</p>
+    </form>
+  </div>
 </section>
 
 <!-- EXPERIENCIA -->
@@ -358,6 +410,10 @@
         <span>Tu nombre</span>
         <input type="text" id="fNombre" autocomplete="name" placeholder="Ej: Camila" required>
       </label>
+      <label class="field">
+        <span>Tu WhatsApp</span>
+        <input type="tel" id="fTel" autocomplete="tel" placeholder="+56 9 1234 5678" required>
+      </label>
       <label class="field" id="dirField">
         <span>Dirección de despacho</span>
         <textarea id="fDir" rows="2" autocomplete="street-address" placeholder="Calle, número, depto y una referencia"></textarea>
@@ -374,6 +430,7 @@
         <span>Comentarios <i>(opcional)</i></span>
         <input type="text" id="fNota" placeholder="Sin cebolla, timbre malo, etc.">
       </label>
+      <label class="tg-opt"><input type="checkbox" id="fAcepta" checked> Quiero recibir promociones por WhatsApp</label>
     </form>
   </div>
 

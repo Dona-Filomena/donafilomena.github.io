@@ -530,3 +530,14 @@ const INSTAGRAM_POSTS = [
   { img: "assets/img/platos/sangria.webp", alt: "Sangría de la casa", url: IG },
   { img: "assets/img/platos/orgasmo.webp", alt: "Cóctel Orgasmo, de la barra", url: IG }
 ];
+
+/* Tangelo · pastelería del grupo (sección #tangelo) */
+const TANGELO = {
+  whatsapp: "56934120495",
+  sabores: ["Amor", "Alpina", "7 sabores", "Mango", "Moka", "Chocolate especial", "Tres leches", "Mil hojas frambuesa", "Zanahoria nuez", "Sin azúcar (consultar sabores)"]
+};
+
+/* Registro automático de pedidos y clientes en la planilla de Google.
+   Pega aquí la URL de la app web de Apps Script (termina en /exec).
+   Vacío = no se registra nada (el pedido igual se envía por WhatsApp). */
+const REGISTRO_URL = "";
