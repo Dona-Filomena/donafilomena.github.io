@@ -537,7 +537,11 @@ const TANGELO = {
   sabores: ["Amor", "Alpina", "7 sabores", "Mango", "Moka", "Chocolate especial", "Tres leches", "Mil hojas frambuesa", "Zanahoria nuez", "Sin azúcar (consultar sabores)"]
 };
 
-/* Registro automático de pedidos y clientes en la planilla de Google.
-   Pega aquí la URL de la app web de Apps Script (termina en /exec).
-   Vacío = no se registra nada (el pedido igual se envía por WhatsApp). */
-const REGISTRO_URL = "";
+/* Registro automático de pedidos y clientes en la planilla de Google
+   (Formulario de Google "Pedidos web Doña Filomena / Tangelo", vinculado a la
+   planilla Tangelo – Base de datos; las respuestas caen en su pestaña de respuestas).
+   url vacía = no se registra nada (el pedido igual se envía por WhatsApp). */
+const REGISTRO = {
+  url: "https://docs.google.com/forms/d/e/1FAIpQLScxDnWE8JKzNSrIFWm0k0CC6c03_tfC2D5Vfbq3Xd_rU689bQ/formResponse",
+  campos: { local: "1264625566", nombre: "563694474", tel: "851306229", productos: "1160968275", total: "534351084", entrega: "1773619010", detalle: "645989076" }
+};

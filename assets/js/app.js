@@ -20,12 +20,14 @@
   const hm = min => { const m = ((min % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
   const telOk = t => String(t).replace(/\D/g, "").length >= 8;
   // Guarda pedido + cliente en la planilla (Apps Script). No bloquea el WhatsApp.
-  const registrar = datos => {
-    if (typeof REGISTRO_URL === "undefined" || !REGISTRO_URL) return;
+  const registrar = d => {
+    if (typeof REGISTRO === "undefined" || !REGISTRO.url) return;
     try {
-      const body = JSON.stringify({ ...datos, fecha: new Date().toISOString(), pagina: location.href });
-      if (!(navigator.sendBeacon && navigator.sendBeacon(REGISTRO_URL, new Blob([body], { type: "text/plain" }))))
-        fetch(REGISTRO_URL, { method: "POST", mode: "no-cors", body, keepalive: true });
+      const det = [d.fechaEntrega && `Entrega: ${d.fechaEntrega}`, d.dir && `Dirección: ${d.dir}`, d.pago && `Pago: ${d.pago}`,
+        d.nota && `Nota: ${d.nota}`, `Cantidad: ${d.cantidad}`, `Acepta promos: ${d.acepta ? "Sí" : "No"}`].filter(Boolean).join(" | ");
+      const v = { ...d, detalle: det }, f = new URLSearchParams();
+      Object.entries(REGISTRO.campos).forEach(([k, id]) => f.append("entry." + id, v[k] ?? ""));
+      fetch(REGISTRO.url, { method: "POST", mode: "no-cors", body: f, keepalive: true });
     } catch {}
   };
   const waLink = (num, txt) => `https://wa.me/${num}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
