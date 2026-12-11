@@ -552,23 +552,66 @@ const REGISTRO = {
    - Para agregar un puesto, copia un bloque y cambia los textos.
    ============================================================ */
 const RRHH = {
-  correo: "",                        // ← correo de Doña Filomena para postulaciones (pendiente)
-  whatsapp: "56999780334",           // WhatsApp que recibe postulaciones
+  correo: "pizzeriafilomena@gmail.com",   // correo que recibe postulaciones
+  whatsapp: "56999780334",                // WhatsApp que recibe postulaciones
   telefono: "+56 9 9978 0334",
   fijo: "(57) 231 1235"
 };
 
+/* Locales donde se puede trabajar (sección "Dónde puedes trabajar") */
+const SEDES = [
+  { id: "peninsula", nombre: "Doña Filomena Península", img: "assets/img/fachada.webp",
+    dir: "Filomena Valenzuela 298, Península de Cavancha",
+    tipo: "Restaurante · pizzería · bar con terraza",
+    horario: "Dom–Jue 12:00–00:00 · Vie–Sáb 12:00–01:00",
+    turnos: "Turnos de almuerzo, tarde y noche. Fines de semana con más movimiento (y más propinas).",
+    desc: "Nuestra casa grande, a pasos de Cavancha: salón, terraza con música en vivo, zona infantil, barra y delivery. Ideal si te gusta el ritmo, el trabajo en equipo y la atención de público." },
+  { id: "zofri", nombre: "Doña Filomena Zofri", img: "assets/img/zofri.webp",
+    dir: "Mall Zofri, Etapa 7",
+    tipo: "Local en el patio de comidas del mall",
+    horario: "Lun–Sáb 11:00–19:00",
+    turnos: "Horario diurno, sin noches. Ideal si estudias en vespertino o quieres tus noches libres.",
+    desc: "Atendemos a trabajadores de Zofri, compradores y familias. Pedidos rápidos para comer en el local o retirar, con un equipo chico y cercano." },
+  { id: "tangelo", nombre: "Tangelo · Pastelería & Cafetería", img: "assets/img/tangelo/mil-hojas.webp",
+    dir: "Península de Cavancha, junto a Doña Filomena",
+    tipo: "Pastelería y cafetería",
+    horario: "Turnos de mañana y tarde",
+    turnos: "Ambiente tranquilo, perfecto para tu primer trabajo. Part-time de tarde y fines de semana.",
+    desc: "Tortas, porciones, café de grano y encargos para eventos. Aprendes atención de vitrina, caja, café y manejo de pedidos por WhatsApp." }
+];
+
+/* Puestos. sede = id de SEDES. activo: false = se oculta sin borrarlo. */
 const EMPLEOS = [
-  { id: "garzon", titulo: "Garzón / Garzona part-time", local: "Península", jornada: "Part-time · fines de semana",
-    desc: "Atiendes mesas en la terraza y el salón, tomas pedidos y te aseguras de que cada cliente se vaya feliz.",
-    req: ["Buena onda y ganas de aprender", "Disponibilidad viernes, sábado y/o domingo", "No necesitas experiencia: te capacitamos"], activo: true },
-  { id: "cocina", titulo: "Ayudante de cocina", local: "Península", jornada: "Part-time o full-time · turnos",
-    desc: "Apoyas en la preparación de empanadas, pizzas y platos del día, con orden y limpieza en la cocina.",
-    req: ["Responsable y puntual", "Ideal con manipulación de alimentos (no excluyente)"], activo: true },
-  { id: "caja-tangelo", titulo: "Cajero/a y atención · Tangelo", local: "Tangelo (Península)", jornada: "Part-time · tarde",
-    desc: "Atiendes a los clientes de la pastelería, cobras en caja y respondes los pedidos de tortas por WhatsApp.",
-    req: ["Manejo básico de caja y celular", "Trato amable con clientes"], activo: true },
-  { id: "barista", titulo: "Barista / vendedor(a) de vitrina", local: "Tangelo (Península)", jornada: "Part-time · fines de semana",
-    desc: "Preparas cafés, armas porciones de torta y mantienes la vitrina impecable.",
-    req: ["Ganas de aprender café de especialidad", "Disponibilidad fines de semana"], activo: true }
+  { id: "garzon", sede: "peninsula", destacado: true, titulo: "Garzón / Garzona part-time", jornada: "Part-time · fines de semana",
+    desc: "Eres la cara de Filomena en el salón y la terraza: recibes a los clientes, recomiendas la carta y te aseguras de que se vayan felices.",
+    funciones: ["Tomar pedidos y llevarlos a la mesa", "Recomendar platos, tragos y postres", "Cobrar y mantener tu sector ordenado"],
+    req: ["Buena onda y buena presencia", "Disponibilidad viernes, sábado y/o domingo", "Sin experiencia: te capacitamos"], activo: true },
+  { id: "garzon-semana", sede: "peninsula", destacado: true, titulo: "Garzón / Garzona part-time", jornada: "Part-time · tarde y noche en semana",
+    desc: "Turnos de tarde y noche de domingo a jueves, compatibles con clases de mañana. Atiendes salón y terraza en el horario de Happy Hour y cena.",
+    funciones: ["Atención de mesas en salón y terraza", "Tomar pedidos de comida y tragos", "Apoyar en cierre y orden del salón"],
+    req: ["Disponibilidad 2 a 4 tardes/noches por semana", "Buena actitud y trabajo en equipo", "Sin experiencia: te capacitamos"], activo: true },
+  { id: "cocina-pen", sede: "peninsula", titulo: "Ayudante de cocina", jornada: "Part-time o full-time · turnos",
+    desc: "Apoyas en la preparación de nuestras empanadas premiadas, pizzas a la piedra y platos del día.",
+    funciones: ["Mise en place y preparación de ingredientes", "Armado de empanadas y pizzas", "Orden y limpieza de la cocina"],
+    req: ["Responsable y puntual", "Manipulación de alimentos (deseable, no excluyente)"], activo: true },
+  { id: "barra", sede: "peninsula", titulo: "Ayudante de barra", jornada: "Part-time · tarde y noche",
+    desc: "Te sumas a la barra de mojitos, sours y cócteles de autor, sobre todo en Happy Hour y fines de semana.",
+    funciones: ["Preparar jugos, limonadas y apoyar en tragos", "Reponer insumos y hielo", "Mantener la barra impecable"],
+    req: ["Mayor de 18 años", "Ganas de aprender coctelería"], activo: true },
+  { id: "caja-zofri", sede: "zofri", titulo: "Atención y caja", jornada: "Part-time o full-time · diurno",
+    desc: "Atiendes el mesón del local en Mall Zofri: tomas pedidos, cobras y entregas los pedidos para retiro.",
+    funciones: ["Atención en mesón y caja", "Pedidos para retiro por WhatsApp", "Orden del local"],
+    req: ["Trato amable y rapidez", "Disponibilidad de lunes a sábado (turnos)"], activo: true },
+  { id: "cocina-zofri", sede: "zofri", titulo: "Ayudante de cocina", jornada: "Part-time · diurno",
+    desc: "Preparas empanadas, sándwiches y platos del día para el ritmo del mediodía en Zofri.",
+    funciones: ["Preparación y despacho rápido", "Apoyo en el menú del día", "Limpieza de la cocina"],
+    req: ["Responsable y ordenado/a", "Sin experiencia: te enseñamos"], activo: true },
+  { id: "caja-tangelo", sede: "tangelo", titulo: "Cajero/a y atención", jornada: "Part-time · tarde",
+    desc: "Atiendes a los clientes de la pastelería, cobras en caja y respondes los encargos de tortas por WhatsApp.",
+    funciones: ["Atención de vitrina y caja", "Registrar encargos de tortas", "Responder WhatsApp de clientes"],
+    req: ["Manejo básico de caja y celular", "Trato amable"], activo: true },
+  { id: "barista", sede: "tangelo", titulo: "Barista / vitrina", jornada: "Part-time · fines de semana",
+    desc: "Preparas cafés, armas porciones de torta y mantienes la vitrina de Tangelo siempre linda.",
+    funciones: ["Preparar café de grano y bebidas", "Armar porciones y pedidos para llevar", "Reponer y ordenar la vitrina"],
+    req: ["Ganas de aprender café", "Disponibilidad fines de semana"], activo: true }
 ];

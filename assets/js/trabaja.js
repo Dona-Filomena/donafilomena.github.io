@@ -8,20 +8,51 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const waLink = (num, txt) => `https://wa.me/${num}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
-  const jobs = EMPLEOS.filter(j => j.activo);
+  const jobs = EMPLEOS.filter(j => j.activo).sort((x, y) => (y.destacado ? 1 : 0) - (x.destacado ? 1 : 0));
+  const SEDE = Object.fromEntries(SEDES.map(x => [x.id, x]));
+  const corto = id => ({ peninsula: "Península", zofri: "Zofri", tangelo: "Tangelo" }[id] || id);
 
-  $("#tjJobs").innerHTML = jobs.map(j => `
-    <article class="job">
-      <div class="job-top"><span class="job-loc">📍 ${esc(j.local)}</span><span class="job-jor">${esc(j.jornada)}</span></div>
-      <h3>${esc(j.titulo)}</h3>
-      <p>${esc(j.desc)}</p>
-      <ul>${j.req.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
-      <a class="btn btn-primary" href="#postula" data-job="${j.id}">Postular a este puesto</a>
-    </article>`).join("");
-  $("#tjNone").hidden = jobs.length > 0;
+  // locales
+  $("#tjSedes").innerHTML = SEDES.map(x => {
+    const n = jobs.filter(j => j.sede === x.id).length;
+    return `<article class="sede">
+      <div class="sede-pic"><img src="${x.img}" alt="${esc(x.nombre)}" loading="lazy"><span>${n} puesto${n === 1 ? "" : "s"} abierto${n === 1 ? "" : "s"}</span></div>
+      <div class="sede-body">
+        <small>${esc(x.tipo)}</small>
+        <h3>${esc(x.nombre)}</h3>
+        <p>${esc(x.desc)}</p>
+        <dl><dt>📍 Dirección</dt><dd>${esc(x.dir)}</dd><dt>🕒 Horario</dt><dd>${esc(x.horario)}</dd><dt>👟 Turnos</dt><dd>${esc(x.turnos)}</dd></dl>
+        <a class="link-arrow" href="#puestos" data-filtro="${x.id}">Ver puestos en ${esc(corto(x.id))}</a>
+      </div>
+    </article>`;
+  }).join("");
 
-  $("#tjPuesto").innerHTML = jobs.map(j => `<option value="${j.id}">${esc(j.titulo)} · ${esc(j.local)}</option>`).join("") +
+  // puestos
+  let filtro = "todos";
+  function renderJobs() {
+    const L = jobs.filter(j => filtro === "todos" || j.sede === filtro);
+    $("#tjFilter").innerHTML = [["todos", "Todos"], ...SEDES.map(x => [x.id, corto(x.id)])]
+      .map(([id, t]) => `<button class="chip${filtro === id ? " on" : ""}" data-filtro="${id}" aria-pressed="${filtro === id}">${t} <small>${id === "todos" ? jobs.length : jobs.filter(j => j.sede === id).length}</small></button>`).join("");
+    $("#tjJobs").innerHTML = L.map(j => `
+      <article class="job${j.destacado ? " hot" : ""}">
+        <div class="job-top">${j.destacado ? `<span class="job-hot">🔥 Buscamos ahora</span>` : ""}<span class="job-loc">📍 ${esc(SEDE[j.sede] ? SEDE[j.sede].nombre : j.sede)}</span><span class="job-jor">${esc(j.jornada)}</span></div>
+        <h3>${esc(j.titulo)}</h3>
+        <p>${esc(j.desc)}</p>
+        ${j.funciones ? `<h4>Qué harás</h4><ul>${j.funciones.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+        <h4>Qué buscamos</h4><ul>${j.req.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+        <a class="btn btn-primary" href="#postula" data-job="${j.id}">Postular a este puesto</a>
+      </article>`).join("");
+    $("#tjNone").hidden = L.length > 0;
+  }
+  renderJobs();
+
+  $("#tjPuesto").innerHTML = jobs.map(j => `<option value="${j.id}">${esc(j.titulo)} · ${esc(corto(j.sede))} · ${esc(j.jornada)}</option>`).join("") +
     `<option value="otro">Otro / me interesa cualquier puesto</option>`;
+  const syncSede = () => {
+    const j = jobs.find(x => x.id === $("#tjPuesto").value);
+    if (j) { const r = $(`#tjSede input[value="${corto(j.sede)}"]`); if (r) r.checked = true; }
+  };
+  $("#tjPuesto").addEventListener("change", syncSede);
 
   const c = RRHH;
   $("#tjContact").innerHTML =
@@ -33,7 +64,9 @@
 
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-job]");
-    if (a) $("#tjPuesto").value = a.dataset.job;
+    if (a) { $("#tjPuesto").value = a.dataset.job; syncSede(); }
+    const f = e.target.closest("[data-filtro]");
+    if (f) { filtro = f.dataset.filtro; renderJobs(); }
   });
 
   let tt;
@@ -47,7 +80,8 @@
     if (tel.replace(/\D/g, "").length < 8) { err($("#tjTel"), "Escribe tu WhatsApp"); return null; }
     const disp = $$("#tjDisp input:checked").map(i => i.value).join(", ");
     const val = id => $(id).value.trim();
-    const L = [`Hola, quiero postular a *${puesto}* en Doña Filomena.`, "", `*Nombre:* ${nombre}`];
+    const sede = ($('input[name="tjsede"]:checked') || {}).value || "Cualquiera";
+    const L = [`Hola, quiero postular a *${puesto}* en Doña Filomena.`, "", `*Local preferido:* ${sede}`, `*Nombre:* ${nombre}`];
     if (val("#tjEdad")) L.push(`*Edad:* ${val("#tjEdad")}`);
     L.push(`*WhatsApp:* ${tel}`);
     if (val("#tjMail")) L.push(`*Correo:* ${val("#tjMail")}`);
@@ -71,5 +105,6 @@
   const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
   const wa = $("#waFloat"); if (wa) wa.href = waLink(c.whatsapp);
   const st = $("#mnStatus"); if (st) st.textContent = "Península · Zofri · Tangelo";
+  syncSede();
   addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });
 })();
