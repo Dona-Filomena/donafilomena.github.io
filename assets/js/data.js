@@ -179,7 +179,7 @@ const MENU = [
   /* ---------- SÁNDWICHES Y HAMBURGUESAS ---------- */
   { id: "sw10", cat: "sandwich", nm: "Italiano",                  precio: 9000, tags: ["pedido"], desc: "Carne de res, tomate, palta y mayonesa" },
   { id: "sw2",  cat: "sandwich", nm: "Hamburguesa Esmeralda",     precio: 9900, tags: ["pedido"], desc: "Casera rellena de queso, tomate, aros de cebolla crispy, lechuga y palta" },
-  { id: "sw13", cat: "sandwich", nm: "Barros Luco",               precio: 8800, tags: ["pedido"], img: "assets/img/platos/barros-luco.webp", desc: "Carne de res y queso fundido" },
+  { id: "sw13", cat: "sandwich", nm: "Barros Luco",               precio: 8800, tags: ["pedido"], desc: "Carne de res y queso fundido" },
   { id: "sw1",  cat: "sandwich", nm: "Hamburguesa Doña Filomena", precio: 9900, desc: "Casera, rellena de queso, lechuga, tomate, palta y pepinillo" },
   { id: "sw3",  cat: "sandwich", nm: "Hamburguesa Vegetariana",   precio: 9900, desc: "De legumbres o quinoa, lechuga, tomate, palta y pepinillo" },
   { id: "sw4",  cat: "sandwich", nm: "Salmón de la Península",    precio: 9900, desc: "Salmón a la plancha, pepinillo dill, cebolla morada y mayonesa con ajo" },
@@ -380,7 +380,7 @@ const MENU = [
   { id: "b11", cat: "jugos", nm: "Red Bull",                   precio: 2800, img: "assets/img/platos/red-bull.webp", desc: "Normal, sandía o yellow" },
 
   /* ---------- JARRAS 1,5 L ---------- */
-  { id: "j3",  cat: "jarras", nm: "Jarra Limonada Menta Jengibre", precio: 16000, tags: ["pedido"], img: "assets/img/bebidas/jarra-limonada-3.webp" },
+  { id: "j3",  cat: "jarras", nm: "Jarra Limonada Menta Jengibre", precio: 16000, tags: ["pedido"] },
   { id: "j13", cat: "jarras", nm: "Jarra Limonada",            precio: 15500, img: "assets/img/bebidas/jarra-limonada-3.webp" },
   { id: "j1",  cat: "jarras", nm: "Jarra de Jugo Natural",     precio: 16500, img: "assets/img/platos/jarra-jugo.webp", desc: "Piña, maracuyá, Tres Marías, sandía o frutilla" },
   { id: "j2",  cat: "jarras", nm: "Jarra de Mango",            precio: 17000, desc: "Jugo natural de mango de Pica" },
@@ -408,13 +408,13 @@ const MENU = [
   { id: "mj3", cat: "mojitos", nm: "Mojito Cubano",     precio: 8000, tags: ["pedido"], img: "assets/img/bebidas/mojito.webp", desc: "Havana Club, limón macerado, hierba buena y azúcar flor" },
   { id: "mj7", cat: "mojitos", nm: "Mojito Honey",      precio: 9000, img: "assets/img/bebidas/mojito-2.webp", desc: "Jack Daniel's Honey, limón macerado, maracuyá, hierba buena y azúcar flor" },
   { id: "mj6", cat: "mojitos", nm: "Mojito Jäger",      precio: 9000, img: "assets/img/bebidas/mojito-2.webp", desc: "Jägermeister, limón macerado, hierba buena y azúcar flor" },
-  { id: "mj8", cat: "mojitos", nm: "Mojito Irlandés",   precio: 9000, img: "assets/img/bebidas/mojito.webp" },
-  { id: "mj4", cat: "mojitos", nm: "Mojito de Cerveza", precio: 11000, img: "assets/img/bebidas/mojito-3.webp", desc: "Havana Club, limón macerado, cerveza Coronita, hierba buena y azúcar flor" },
-  { id: "mj5", cat: "mojitos", nm: "Mojito Espumante",  precio: 11000, img: "assets/img/bebidas/mojito-3.webp" },
+  { id: "mj8", cat: "mojitos", nm: "Mojito Irlandés",   precio: 9000 },
+  { id: "mj4", cat: "mojitos", nm: "Mojito de Cerveza", precio: 11000, desc: "Havana Club, limón macerado, cerveza Coronita, hierba buena y azúcar flor" },
+  { id: "mj5", cat: "mojitos", nm: "Mojito Espumante",  precio: 11000 },
 
   /* ---------- SOUR Y CATEDRALES ---------- */
   { id: "so7",  cat: "sours", nm: "Pisco Sour Peruano (Barsol)", precio: 6500, tags: ["pedido"], img: "assets/img/platos/pisco-sour.webp" },
-  { id: "so12", cat: "sours", nm: "Catedral Peruano (Barsol)",  precio: 11000, tags: ["pedido"], img: "assets/img/bebidas/pisco-sour-3.webp" },
+  { id: "so12", cat: "sours", nm: "Catedral Peruano (Barsol)",  precio: 11000, tags: ["pedido"] },
   { id: "so1",  cat: "sours", nm: "Sour de la Casa Doña Filomena", precio: 7000, tags: ["casa"], desc: "Pisco macerado en granadina, toque de maracuyá y hierba buena" },
   { id: "so8",  cat: "sours", nm: "Pisco Sour Nacional",        precio: 5500, img: "assets/img/bebidas/pisco-sour.webp" },
   { id: "so4",  cat: "sours", nm: "Sour Macerado",              precio: 6000, img: "assets/img/bebidas/pisco-sour.webp", desc: "Pisco quebranta macerado; consulta los sabores" },
@@ -425,11 +425,11 @@ const MENU = [
   { id: "so9",  cat: "sours", nm: "Whisky Sour Jack Daniel's",  precio: 7500, img: "assets/img/bebidas/whisky-sour.webp" },
   { id: "so14", cat: "sours", nm: "Pisco Sour Ocucaje",         precio: 8000, img: "assets/img/bebidas/pisco-sour.webp" },
   { id: "ct5",  cat: "sours", nm: "Macerado de Maíz Morado",    precio: 8500, img: "assets/img/platos/macerado-maiz-morado.webp" },
-  { id: "so11", cat: "sours", nm: "Catedral Nacional",          precio: 10000, img: "assets/img/bebidas/pisco-sour-3.webp" },
-  { id: "so3",  cat: "sours", nm: "Catedral Macerado, Mango u Horcón Quemado", precio: 12500, img: "assets/img/bebidas/pisco-sour-3.webp" },
-  { id: "so15", cat: "sours", nm: "Catedral Ocucaje",           precio: 14500, img: "assets/img/bebidas/pisco-sour-3.webp" },
-  { id: "so16", cat: "sours", nm: "Catedral Pisco Waqar",       precio: 16000, img: "assets/img/bebidas/pisco-sour-3.webp" },
-  { id: "so17", cat: "sours", nm: "Catedral Aldabas de Portón o Tololo", precio: 17000, img: "assets/img/bebidas/pisco-sour-3.webp" },
+  { id: "so11", cat: "sours", nm: "Catedral Nacional",          precio: 10000 },
+  { id: "so3",  cat: "sours", nm: "Catedral Macerado, Mango u Horcón Quemado", precio: 12500 },
+  { id: "so15", cat: "sours", nm: "Catedral Ocucaje",           precio: 14500 },
+  { id: "so16", cat: "sours", nm: "Catedral Pisco Waqar",       precio: 16000 },
+  { id: "so17", cat: "sours", nm: "Catedral Aldabas de Portón o Tololo", precio: 17000 },
 
   /* ---------- COCTELERÍA ---------- */
   { id: "ct1",  cat: "cocteles", nm: "Filomena Pasión",   precio: 10000, tags: ["casa"], img: "assets/img/platos/filomena-pasion.webp", desc: "El cóctel de la casa: Mal Paso, Malibú, licor de melón, maracuyá y limón" },
@@ -440,7 +440,7 @@ const MENU = [
   { id: "ct7",  cat: "cocteles", nm: "Piña Colada",       precio: 8000,  img: "assets/img/platos/pina-colada.webp", desc: "Ron blanco, fruta a elección, crema de coco y leche condensada" },
   { id: "ct19", cat: "cocteles", nm: "Aperol Mara",       precio: 7500,  desc: "Aperol, espumante brut y maracuyá", img: "assets/img/platos/aperol-mara.webp" },
   { id: "ct14", cat: "cocteles", nm: "Caipiriña",         precio: 7500, img: "assets/img/bebidas/caipirinha.webp" },
-  { id: "ct15", cat: "cocteles", nm: "Negroni",           precio: 7500, img: "assets/img/bebidas/negroni.webp", desc: "Ginebra, Campari y vermouth rojo dulce" },
+  { id: "ct15", cat: "cocteles", nm: "Negroni",           precio: 7500, desc: "Ginebra, Campari y vermouth rojo dulce" },
   { id: "ct20", cat: "cocteles", nm: "Ruso Blanco",       precio: 7500, img: "assets/img/platos/ruso-blanco.webp", desc: "Vodka, licor de café y crema fresca" },
   { id: "ct2",  cat: "cocteles", nm: "Romeo",             precio: 7000,  img: "assets/img/platos/romeo.webp", desc: "Blue rasp, curaçao, licor de saúco, limón y el secreto de la casa" },
   { id: "ct11", cat: "cocteles", nm: "Margarita Frozen",  precio: 7000,  img: "assets/img/platos/margarita-frozen-local.webp" },
@@ -491,7 +491,7 @@ const MENU = [
   { id: "ds13", cat: "vinos", nm: "Gin Bombay",                     precio: 7500, img: "assets/img/bebidas/gin-2.webp" },
   { id: "ds14", cat: "vinos", nm: "Gin Hendrick's",                 precio: 10500, img: "assets/img/bebidas/gin-2.webp" },
   { id: "ds15", cat: "vinos", nm: "Vodka Absolut",                  precio: 6500 },
-  { id: "ds16", cat: "vinos", nm: "Fernet Branca",                  precio: 7000, img: "assets/img/bebidas/fernet-2.webp", desc: "Amargo de hierbas, de color oscuro y aroma intenso" },
+  { id: "ds16", cat: "vinos", nm: "Fernet Branca",                  precio: 7000, desc: "Amargo de hierbas, de color oscuro y aroma intenso" },
   { id: "ds17", cat: "vinos", nm: "Amaretto Disaronno",             precio: 6000 },
   { id: "ds18", cat: "vinos", nm: "Bajativo",                       precio: 4500, desc: "Araucano, menta, manzanilla, amaretto, Jägermeister o crema de tequila" },
   { id: "ds19", cat: "vinos", nm: "Mini Bajativo",                  precio: 1800 }
