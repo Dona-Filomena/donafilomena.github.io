@@ -1,0 +1,75 @@
+/* =========================================================
+   DOÑA FILOMENA · Trabaja con nosotros (trabaja.html)
+   Puestos y contacto en data.js (EMPLEOS, RRHH)
+   ========================================================= */
+(() => {
+  "use strict";
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const waLink = (num, txt) => `https://wa.me/${num}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
+  const jobs = EMPLEOS.filter(j => j.activo);
+
+  $("#tjJobs").innerHTML = jobs.map(j => `
+    <article class="job">
+      <div class="job-top"><span class="job-loc">📍 ${esc(j.local)}</span><span class="job-jor">${esc(j.jornada)}</span></div>
+      <h3>${esc(j.titulo)}</h3>
+      <p>${esc(j.desc)}</p>
+      <ul>${j.req.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+      <a class="btn btn-primary" href="#postula" data-job="${j.id}">Postular a este puesto</a>
+    </article>`).join("");
+  $("#tjNone").hidden = jobs.length > 0;
+
+  $("#tjPuesto").innerHTML = jobs.map(j => `<option value="${j.id}">${esc(j.titulo)} · ${esc(j.local)}</option>`).join("") +
+    `<option value="otro">Otro / me interesa cualquier puesto</option>`;
+
+  const c = RRHH;
+  $("#tjContact").innerHTML =
+    (c.correo ? `<li><span>Correo</span><a href="mailto:${esc(c.correo)}">${esc(c.correo)}</a></li>` : "") +
+    `<li><span>WhatsApp</span><a href="${waLink(c.whatsapp, "Hola, quiero postular a un trabajo en Doña Filomena")}" target="_blank" rel="noopener">${esc(c.telefono)}</a></li>` +
+    (c.fijo ? `<li><span>Teléfono fijo</span><a href="tel:+56${c.fijo.replace(/\D/g, "")}">${esc(c.fijo)}</a></li>` : "") +
+    `<li><span>Instagram</span><a href="https://www.instagram.com/donafilomenarestaurant/" target="_blank" rel="noopener">@donafilomenarestaurant</a></li>`;
+  $("#tjMailBtn").hidden = !c.correo;
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-job]");
+    if (a) $("#tjPuesto").value = a.dataset.job;
+  });
+
+  let tt;
+  const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2200); };
+  const err = (el, m) => { const f = el.closest(".field"); f.classList.add("err"); el.focus(); toast(m); setTimeout(() => f.classList.remove("err"), 1600); };
+
+  function mensaje() {
+    const sel = $("#tjPuesto"), puesto = sel.options[sel.selectedIndex].text;
+    const nombre = $("#tjNombre").value.trim(), tel = $("#tjTel").value.trim();
+    if (!nombre) { err($("#tjNombre"), "Escribe tu nombre"); return null; }
+    if (tel.replace(/\D/g, "").length < 8) { err($("#tjTel"), "Escribe tu WhatsApp"); return null; }
+    const disp = $$("#tjDisp input:checked").map(i => i.value).join(", ");
+    const val = id => $(id).value.trim();
+    const L = [`Hola, quiero postular a *${puesto}* en Doña Filomena.`, "", `*Nombre:* ${nombre}`];
+    if (val("#tjEdad")) L.push(`*Edad:* ${val("#tjEdad")}`);
+    L.push(`*WhatsApp:* ${tel}`);
+    if (val("#tjMail")) L.push(`*Correo:* ${val("#tjMail")}`);
+    if (disp) L.push(`*Disponibilidad:* ${disp}`);
+    if (val("#tjEstudio")) L.push(`*Estudios:* ${val("#tjEstudio")}`);
+    if (val("#tjSobre")) L.push(`*Sobre mí:* ${val("#tjSobre")}`);
+    return { puesto, nombre, txt: L.join("\n") };
+  }
+
+  $("#tjForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const m = mensaje(); if (!m) return;
+    const url = waLink(c.whatsapp, m.txt);
+    const w = window.open(url, "_blank", "noopener"); if (!w) location.href = url;
+  });
+  $("#tjMailBtn").addEventListener("click", () => {
+    const m = mensaje(); if (!m || !c.correo) return;
+    location.href = `mailto:${c.correo}?subject=${encodeURIComponent(`Postulación: ${m.puesto} · ${m.nombre}`)}&body=${encodeURIComponent(m.txt.replace(/\*/g, ""))}`;
+  });
+
+  const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
+  const wa = $("#waFloat"); if (wa) wa.href = waLink(c.whatsapp);
+  const st = $("#mnStatus"); if (st) st.textContent = "Península · Zofri · Tangelo";
+  addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });
+})();

@@ -10,6 +10,7 @@
   const ITEM = Object.fromEntries(MENU.map(i => [i.id, i]));
   const CAT = Object.fromEntries(CATEGORIAS.map(c => [c.id, c]));
   const LOCAL = LOCALES.peninsula;            // local que recibe los pedidos de la web
+  const HAS_MENU = !!document.getElementById("menuList");   // la carta y el carrito viven en pedir.html / carta.html
   const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -104,6 +105,7 @@
   const ICON_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>';
 
   function control(id) {
+    if (!HAS_MENU) return "";
     const it = ITEM[id], q = state.cart[id] || 0;
     if (!q) return `<button class="add" data-add="${id}" aria-label="Agregar ${esc(it.nm)}">${ICON_PLUS}</button>`;
     return `<span class="step" role="group" aria-label="Cantidad de ${esc(it.nm)}">
@@ -125,7 +127,7 @@
         ? `<img src="${l.foto}" alt="Local ${esc(l.nombre)}" loading="lazy"${l.fotoPos ? ` style="object-position:${l.fotoPos}"` : ""}>`
         : `<div class="loc-ph"><span>${esc(l.corto)}<small>${esc(l.direccion)}</small></span></div>`;
       const pedir = l === LOCAL
-        ? `<a class="btn btn-primary" href="#carta">Hacer mi pedido</a>`
+        ? `<a class="btn btn-primary" href="pedir.html">Hacer mi pedido</a>`
         : `<a class="btn btn-wa" href="${waLink(l.whatsapp, `Hola, quiero hacer un pedido para retirar en ${l.nombre}`)}" target="_blank" rel="noopener">${ICON_WA}Pedir para retiro</a>`;
       return `<article class="loc">
         <div class="loc-img">${img}
@@ -463,8 +465,8 @@
     if (c.nombre) $("#tgNombre").value = c.nombre;
     if (c.tel) $("#tgTel").value = c.tel;
     if (c.dir) $("#tgDir").value = c.dir;
-    $("#tgModo").addEventListener("change", () => { $("#tgDirField").hidden = $('input[name="tgmodo"]:checked').value !== "Delivery"; });
-    $("#tgForm").addEventListener("submit", e => {
+    $("#tgModo")?.addEventListener("change", () => { $("#tgDirField").hidden = $('input[name="tgmodo"]:checked').value !== "Delivery"; });
+    $("#tgForm")?.addEventListener("submit", e => {
       e.preventDefault();
       const sabor = $("#tgSabor").value, tam = $('input[name="tgtam"]:checked').value, fecha = f.value;
       const modo = $('input[name="tgmodo"]:checked').value, dir = $("#tgDir").value.trim();
@@ -497,28 +499,28 @@
     else if (d.foto) { openFoto(d.foto); }
     else if ("closeFoto" in d) { closeFoto(); }
     else if (d.tab) { irACat(d.tab); }
-    else if (d.gotoCat) { e.preventDefault(); irACat(d.gotoCat); }
+    else if (d.gotoCat && HAS_MENU) { e.preventDefault(); irACat(d.gotoCat); }
     else if (t.closest("#ubicTabs") && d.local) { renderUbic(d.local); }
     else if ("closeCart" in d) { closeCart(); }
     else if ("waAsk" in d) { e.preventDefault(); window.open(waLink(LOCAL.whatsapp, `Hola, ¿tienen "${state.q}"?`), "_blank", "noopener"); }
   });
 
-  $("#cartBtn").addEventListener("click", openCart);
-  $("#fbar").addEventListener("click", openCart);
-  $("#drawerClose").addEventListener("click", closeCart);
-  $("#scrim").addEventListener("click", closeCart);
-  $("#sendWa").addEventListener("click", enviarWA);
-  $("#checkout").addEventListener("submit", e => { e.preventDefault(); enviarWA(); });
-  $("#modoChoice").addEventListener("change", e => { state.modo = e.target.value; renderCart(); });
-  $("#zonaChoice").addEventListener("change", e => { state.zona = e.target.value; renderCart(); });
-  $("#lb").addEventListener("click", e => { if (e.target.id === "lb") closeFoto(); });
+  $("#cartBtn")?.addEventListener("click", openCart);
+  $("#fbar")?.addEventListener("click", openCart);
+  $("#drawerClose")?.addEventListener("click", closeCart);
+  $("#scrim")?.addEventListener("click", closeCart);
+  $("#sendWa")?.addEventListener("click", enviarWA);
+  $("#checkout")?.addEventListener("submit", e => { e.preventDefault(); enviarWA(); });
+  $("#modoChoice")?.addEventListener("change", e => { state.modo = e.target.value; renderCart(); });
+  $("#zonaChoice")?.addEventListener("change", e => { state.zona = e.target.value; renderCart(); });
+  $("#lb")?.addEventListener("click", e => { if (e.target.id === "lb") closeFoto(); });
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
     if ($("#lb").classList.contains("on")) closeFoto(); else { closeCart(); toggleNav(false); }
   });
 
   let qT;
-  $("#q").addEventListener("input", e => {
+  $("#q")?.addEventListener("input", e => {
     clearTimeout(qT);
     qT = setTimeout(() => { state.q = e.target.value; renderMenu(); }, 120);
   });
@@ -530,13 +532,13 @@
     $("#mnav").setAttribute("aria-hidden", !on);
     $("#burger").setAttribute("aria-expanded", on);
   };
-  $("#burger").addEventListener("click", () => toggleNav());
+  $("#burger")?.addEventListener("click", () => toggleNav());
   $$("#mnav a").forEach(a => a.addEventListener("click", () => toggleNav(false)));
 
   // reseñas
   const rv = dir => { const tr = $("#revTrack"); tr.scrollBy({ left: dir * (tr.querySelector(".rev")?.offsetWidth + 16 || 300), behavior: "smooth" }); };
-  $("#revPrev").addEventListener("click", () => rv(-1));
-  $("#revNext").addEventListener("click", () => rv(1));
+  $("#revPrev")?.addEventListener("click", () => rv(-1));
+  $("#revNext")?.addEventListener("click", () => rv(1));
 
   // header
   const onScroll = () => { $("#hdr").classList.toggle("scrolled", scrollY > 10); document.body.classList.toggle("past-hero", scrollY > innerHeight * .6); };
@@ -569,9 +571,11 @@
 
   /* ---------- inicio ---------- */
   const cli = store.get("df-cliente", {});
-  if (cli.nombre) $("#fNombre").value = cli.nombre;
-  if (cli.tel) $("#fTel").value = cli.tel;
-  if (cli.dir) $("#fDir").value = cli.dir;
+  if (HAS_MENU) {
+    if (cli.nombre) $("#fNombre").value = cli.nombre;
+    if (cli.tel) $("#fTel").value = cli.tel;
+    if (cli.dir) $("#fDir").value = cli.dir;
+  }
   $("#yr").textContent = new Date().getFullYear();
   // portada: fotos que se van alternando
   const slides = $$("#heroBg img");
@@ -593,12 +597,11 @@
   renderIG();
   renderHH();
   renderHeroStatus();
-  renderFavs();
-  renderMenu();
+  if (HAS_MENU) { renderFavs(); renderMenu(); }
   renderDulce();
   renderUbic(ubicLocal);
   initTangelo();
-  renderCart();
+  if (HAS_MENU) renderCart();
   onScroll();
   setInterval(() => { renderHH(); renderHeroStatus(); renderLocales(); renderUbic(ubicLocal); }, 60000);
 })();

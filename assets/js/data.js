@@ -545,3 +545,30 @@ const REGISTRO = {
   url: "https://docs.google.com/forms/d/e/1FAIpQLScxDnWE8JKzNSrIFWm0k0CC6c03_tfC2D5Vfbq3Xd_rU689bQ/formResponse",
   campos: { local: "1264625566", nombre: "563694474", tel: "851306229", productos: "1160968275", total: "534351084", entrega: "1773619010", detalle: "645989076" }
 };
+
+/* ============================================================
+   TRABAJA CON NOSOTROS (trabaja.html)
+   - activo: false = el puesto se oculta sin borrarlo
+   - Para agregar un puesto, copia un bloque y cambia los textos.
+   ============================================================ */
+const RRHH = {
+  correo: "",                        // ← correo de Doña Filomena para postulaciones (pendiente)
+  whatsapp: "56999780334",           // WhatsApp que recibe postulaciones
+  telefono: "+56 9 9978 0334",
+  fijo: "(57) 231 1235"
+};
+
+const EMPLEOS = [
+  { id: "garzon", titulo: "Garzón / Garzona part-time", local: "Península", jornada: "Part-time · fines de semana",
+    desc: "Atiendes mesas en la terraza y el salón, tomas pedidos y te aseguras de que cada cliente se vaya feliz.",
+    req: ["Buena onda y ganas de aprender", "Disponibilidad viernes, sábado y/o domingo", "No necesitas experiencia: te capacitamos"], activo: true },
+  { id: "cocina", titulo: "Ayudante de cocina", local: "Península", jornada: "Part-time o full-time · turnos",
+    desc: "Apoyas en la preparación de empanadas, pizzas y platos del día, con orden y limpieza en la cocina.",
+    req: ["Responsable y puntual", "Ideal con manipulación de alimentos (no excluyente)"], activo: true },
+  { id: "caja-tangelo", titulo: "Cajero/a y atención · Tangelo", local: "Tangelo (Península)", jornada: "Part-time · tarde",
+    desc: "Atiendes a los clientes de la pastelería, cobras en caja y respondes los pedidos de tortas por WhatsApp.",
+    req: ["Manejo básico de caja y celular", "Trato amable con clientes"], activo: true },
+  { id: "barista", titulo: "Barista / vendedor(a) de vitrina", local: "Tangelo (Península)", jornada: "Part-time · fines de semana",
+    desc: "Preparas cafés, armas porciones de torta y mantienes la vitrina impecable.",
+    req: ["Ganas de aprender café de especialidad", "Disponibilidad fines de semana"], activo: true }
+];

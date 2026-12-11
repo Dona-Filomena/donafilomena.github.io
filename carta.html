@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carta · Doña Filomena Península</title>
+<meta name="description" content="Carta de Doña Filomena Península: empanadas, pizzas, pescados, postres Tangelo y coctelería, con fotos y descripciones.">
+<meta name="theme-color" content="#120E0C">
+<link rel="canonical" href="https://dona-filomena.github.io/donafilomena.github.io/carta.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dona-filomena.github.io/donafilomena.github.io/carta.html">
+<meta property="og:site_name" content="Doña Filomena">
+<meta property="og:title" content="Carta · Doña Filomena Península">
+<meta property="og:description" content="Carta de Doña Filomena Península: empanadas, pizzas, pescados, postres Tangelo y coctelería, con fotos y descripciones.">
+<meta property="og:image" content="https://dona-filomena.github.io/donafilomena.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/paginas.css">
+</head>
+<body class="mn" data-page="carta">
+<body>
+<header class="mn-hdr">
+  <div class="mn-hdr-in">
+    <a href="index.html" class="mn-brand" aria-label="Doña Filomena, inicio">
+      <img src="assets/img/logo-sello.svg" alt="" width="40" height="40">
+      <span><b>Doña Filomena</b><small id="mnStatus">Península · Iquique</small></span>
+    </a>
+    <nav class="mn-nav" aria-label="Principal"><a href="carta.html" aria-current="page">Carta</a><a href="pedir.html">Pedir</a><a href="index.html#tangelo">Tangelo</a><a href="trabaja.html">Trabaja con nosotros</a></nav>
+    <a class="mn-cta" href="pedir.html">🛵 Pedir<span class="hide-sm"> a domicilio</span></a>
+  </div>
+</header>
+<section class="mn-hero carta-hero">
+  <div class="mn-hero-in">
+    <p class="kicker light">Bienvenido a Doña Filomena · Península</p>
+    <h1>Nuestra <em>carta</em></h1>
+    <p>Mira los platos, sus fotos y descripciones, y pídele a tu garzón cuando estés listo. Toca cualquier plato para verlo en grande.</p>
+    <div class="mn-hh" id="mnHH"></div>
+  </div>
+</section>
+<div class="mn-bar">
+  <div class="mn-bar-in">
+    <label class="mn-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="q" placeholder="Busca: camarón, pizza, mojito…" autocomplete="off" aria-label="Buscar en la carta"></label>
+    <nav class="mn-chips" id="mnChips" aria-label="Categorías"></nav>
+  </div>
+</div>
+<main class="mn-main" id="mnList" tabindex="-1"></main>
+<p class="mn-empty" id="emptySearch" hidden>No encontramos eso en la carta. ¿Lo preguntamos por <a href="#" data-wa-ask>WhatsApp</a>?</p>
+<footer class="mn-ftr">
+  <div class="mn-ftr-in">
+    <div><b>Doña Filomena</b><span>Filomena Valenzuela 298, Península de Cavancha · Mall Zofri, Etapa 7</span></div>
+    <nav><a href="index.html">Inicio</a><a href="carta.html">Carta</a><a href="pedir.html">Pedir</a><a href="index.html#tangelo">Tangelo</a><a href="trabaja.html">Trabaja con nosotros</a><a href="https://www.instagram.com/donafilomenarestaurant/" target="_blank" rel="noopener">Instagram</a></nav>
+    <small>© <span id="yr"></span> Doña Filomena · Precios en pesos chilenos, IVA incluido.</small>
+  </div>
+</footer>
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmName" aria-hidden="true">
+  <div class="pm-card">
+    <button class="pm-x" id="pmClose" data-close-pm aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="pm-pic" id="pmPic"></div>
+    <div class="pm-body">
+      <div class="tagrow" id="pmTags"></div>
+      <h3 id="pmName"></h3>
+      <p class="pm-desc" id="pmDesc"></p>
+      <p class="pm-cat" id="pmCat"></p>
+      <div class="pm-foot" id="pmFoot"></div>
+    </div>
+  </div>
+</div>
+<a class="wa-float" id="waFloat" href="https://wa.me/56999780334" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/menu.js"></script>
+</body>
+</html>

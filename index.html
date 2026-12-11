@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/paginas.css">
 <script type="application/ld+json">
 [{
   "@context":"https://schema.org","@type":"Restaurant","name":"Doña Filomena Península",
@@ -44,7 +45,7 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></symbol></svg>
 
-<a class="skip" href="#carta">Saltar a la carta</a>
+<a class="skip" href="carta.html">Ir a la carta</a>
 
 <!-- Cinta superior -->
 <div class="ribbon" aria-hidden="true">
@@ -68,30 +69,27 @@
   </a>
 
   <nav class="nav" aria-label="Principal">
-    <a href="#carta">Carta</a>
+    <a href="carta.html">Carta</a>
+    <a href="pedir.html">Pedir</a>
     <a href="#locales">Locales</a>
-    <a href="#dulce">Postres & Tragos</a>
     <a href="#tangelo">Tangelo</a>
-    <a href="#instagram">Instagram</a>
+    <a href="trabaja.html">Trabaja con nosotros</a>
     <a href="#ubicacion">Contacto</a>
   </nav>
 
   <div class="hdr-actions">
-    <button class="cart-btn" id="cartBtn" aria-label="Abrir pedido">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
-      <span class="cart-count" id="cartCount">0</span>
-    </button>
+    <a class="mn-cta hdr-pedir" href="pedir.html">Pedir</a>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 
 <!-- Menú móvil -->
 <div class="mnav" id="mnav" aria-hidden="true">
-  <a href="#carta">Carta</a>
+  <a href="carta.html">Carta (en el local)</a>
+  <a href="pedir.html">Pedir delivery o retiro</a>
   <a href="#locales">Locales</a>
-  <a href="#dulce">Postres & Tragos</a>
   <a href="#tangelo">Tangelo</a>
-  <a href="#instagram">Instagram</a>
+  <a href="trabaja.html">Trabaja con nosotros</a>
   <a href="#ubicacion">Contacto</a>
 </div>
 
@@ -109,12 +107,12 @@
     <div class="hero-copy">
     <p class="eyebrow"><span class="dot" id="heroDot"></span><span id="heroStatus">Cocina nortina · Iquique</span></p>
     <h1><span>La empanada</span><span>que <em>conquistó</em></span><span>Iquique</span></h1>
-    <p class="lead">Empanadas premiadas, pizzas a la piedra, pescados del Pacífico y una barra que no perdona. Arma tu pedido aquí y te llega directo por WhatsApp.</p>
+    <p class="lead">Empanadas premiadas, pizzas a la piedra, pescados del Pacífico y una barra que no perdona. ¿Estás en el local? Mira la carta. ¿En tu casa? Pide delivery o retiro por WhatsApp.</p>
     <div class="hero-ctas">
-      <a href="#carta" class="btn btn-primary">Hacer mi pedido
+      <a href="carta.html" class="btn btn-primary">Ver la carta
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a href="#locales" class="btn btn-ghost">Ver nuestros 2 locales</a>
+      <a href="pedir.html" class="btn btn-ghost">Pedir delivery o retiro</a>
     </div>
     <ul class="trust">
       <li><b>4,2★</b><span>+2.300 opiniones en Google</span></li>
@@ -131,7 +129,23 @@
       <span class="seal-core">🏆</span>
     </div>
   </div>
-  <a class="hero-scroll" href="#carta" aria-label="Ver la carta"><span></span></a>
+  <a class="hero-scroll" href="#elige" aria-label="Elegir"><span></span></a>
+</section>
+
+<!-- ELIGE: tres entradas -->
+<section class="elige" id="elige" aria-label="¿Qué quieres hacer?">
+  <a href="carta.html">
+    <img src="assets/img/platos/empanadas-horno.webp" alt="" loading="lazy">
+    <small>Estoy en el local</small><b>Ver la carta</b><span>Platos con fotos y descripciones, para elegir en la mesa.</span><i>Abrir carta →</i>
+  </a>
+  <a href="pedir.html">
+    <img src="assets/img/pizza.webp" alt="" loading="lazy">
+    <small>Delivery o retiro</small><b>Pedir online</b><span>Arma tu pedido y envíalo por WhatsApp. Delivery gratis en Península.</span><i>Hacer mi pedido →</i>
+  </a>
+  <a href="trabaja.html">
+    <img src="assets/img/terraza.webp" alt="" loading="lazy">
+    <small>Únete al equipo</small><b>Trabaja con nosotros</b><span>Puestos part-time para estudiantes en Filomena y Tangelo.</span><i>Ver puestos →</i>
+  </a>
 </section>
 
 <!-- LOCALES -->
@@ -145,35 +159,6 @@
   <div class="loc-grid" id="locGrid"><!-- render JS --></div>
 </section>
 
-<!-- CARTA -->
-<section class="sec carta" id="carta">
-  <div class="sec-head">
-    <p class="kicker">Carta interactiva</p>
-    <h2>Arma tu pedido en <em>Península</em></h2>
-    <p class="sec-sub">Toca <b>+</b> para agregar. Al final envías todo por WhatsApp y el local te confirma tiempo y total. Precios en pesos chilenos, IVA incluido. ¿Trabajas en Zofri? <a class="inline-link" href="https://wa.me/56953426548?text=Hola%2C%20quiero%20hacer%20un%20pedido%20para%20retirar%20en%20Do%C3%B1a%20Filomena%20Zofri" target="_blank" rel="noopener">Pide para retiro en Zofri</a>.</p>
-  </div>
-
-  <div class="carta-tools">
-    <div class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <input type="search" id="q" placeholder="Busca: camarón, mojito, tres leches…" autocomplete="off" aria-label="Buscar en la carta">
-    </div>
-    <a class="pdf-link" href="assets/carta-dona-filomena.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Carta en PDF
-    </a>
-  </div>
-
-  <nav class="tabs" id="tabs" aria-label="Categorías de la carta"><!-- render JS --></nav>
-
-  <div class="favs" id="favsWrap">
-    <h3 class="cat-title">Los favoritos de la casa</h3>
-    <div class="favs-row" id="favs"><!-- render JS --></div>
-  </div>
-
-  <div id="menuList"><!-- render JS --></div>
-  <p class="empty-search" id="emptySearch" hidden>No encontramos eso en la carta. ¿Lo preguntamos por <a href="#" data-wa-ask>WhatsApp</a>?</p>
-</section>
-
 <!-- POSTRES & TRAGOS -->
 <section class="dulce" id="dulce">
   <article class="dulce-card te">
@@ -183,7 +168,7 @@
       <h2>La tarde se pasa <em>mejor</em> con torta</h2>
       <p>Copas de tres leches y tiramisú, panqueque celestino, café de grano y helados. El plan perfecto después de la playa.</p>
       <ul class="leaders" id="listaPostres"><!-- render JS --></ul>
-      <a href="#carta" class="link-arrow" data-goto-cat="postres">Ver todos los postres</a>
+      <a href="carta.html#c-postres" class="link-arrow">Ver todos los postres</a>
       <p class="encargo"><b>Tortas enteras por encargo</b> para 15, 20 y hasta 30 personas: amor, chocolate especial, moka, tres leches, 7 sabores y más. <a href="#tangelo">Encárgala en Tangelo</a></p>
     </div>
   </article>
@@ -198,7 +183,7 @@
         <div><b id="hhTitle">Happy Hour</b><span id="hhSub">Lun – Jue · 13:00 a 21:00</span></div>
       </div>
       <ul class="leaders" id="listaTragos"><!-- render JS --></ul>
-      <a href="#carta" class="link-arrow" data-goto-cat="cocteles">Ver la barra completa</a>
+      <a href="carta.html#c-cocteles" class="link-arrow">Ver la barra completa</a>
     </div>
   </article>
 </section>
@@ -222,7 +207,7 @@
       <h3>Sabores de torta</h3>
       <p class="tg-sabores" id="tgSabores"><!-- render JS --></p>
       <p>Tamaños para <b>15, 20 y 30 personas</b>. Pide con anticipación, sobre todo en fechas especiales.</p>
-      <p><a href="#carta" class="link-arrow" data-goto-cat="postres">Pedir porciones, postres y café</a></p>
+      <p><a href="pedir.html#c-postres" class="link-arrow">Pedir porciones, postres y café</a></p>
       <p class="tg-contacto">WhatsApp Tangelo <a id="tgWaLink" href="https://wa.me/56934120495" target="_blank" rel="noopener">+56 9 3412 0495</a> · <a href="https://www.instagram.com/tangelo.iquique/" target="_blank" rel="noopener">@tangelo.iquique</a></p>
     </div>
     <form class="tg-form" id="tgForm" novalidate>
@@ -332,6 +317,14 @@
   <div class="ig-grid" id="igGrid"><!-- render JS --></div>
 </section>
 
+<!-- TRABAJA CON NOSOTROS -->
+<section class="tj-teaser">
+  <div class="tj-teaser-in">
+    <div><h2>¿Estudias y buscas <em>trabajo</em>?</h2><p>Buscamos garzones, ayudantes de cocina, cajeros y baristas part-time para Filomena y Tangelo. Sin experiencia, te enseñamos.</p></div>
+    <a class="btn btn-primary" href="trabaja.html">Ver puestos y postular</a>
+  </div>
+</section>
+
 <!-- UBICACIÓN -->
 <section class="sec ubic" id="ubicacion">
   <div class="sec-head">
@@ -363,102 +356,13 @@
       <div><h4>Contacto</h4><p><a href="https://wa.me/56999780334" target="_blank" rel="noopener">WhatsApp +56 9 9978 0334</a><br><a href="tel:+56978718675">Pedidos +56 9 7871 8675</a><br><a href="tel:+56572311235">Fijo (57) 231 1235</a><br><a href="https://www.instagram.com/donafilomenarestaurant/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/donafilomenarestaurant/" target="_blank" rel="noopener">Facebook</a><br><a href="assets/carta-dona-filomena.pdf" target="_blank" rel="noopener">Descargar carta (PDF)</a></p></div>
     </div>
   </div>
-  <p class="ftr-bottom">© <span id="yr"></span> Doña Filomena · Hecho con cariño en Cavancha · <a href="creditos.html">Créditos de fotos</a></p>
+  <p class="ftr-bottom">© <span id="yr"></span> Doña Filomena · Hecho con cariño en Cavancha · <a href="trabaja.html">Trabaja con nosotros</a> · <a href="creditos.html">Créditos de fotos</a></p>
 </footer>
-
-<!-- Barra flotante móvil -->
-<button class="fbar" id="fbar" aria-label="Ver mi pedido">
-  <span class="fbar-l"><span class="fbar-n" id="fbarN">0</span> Ver mi pedido</span>
-  <span class="fbar-t" id="fbarT">$0</span>
-</button>
 
 <!-- WhatsApp flotante -->
 <a class="wa-float" id="waFloat" href="https://wa.me/56999780334" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
 </a>
-
-<!-- CARRITO -->
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
-  <div class="drawer-hdr">
-    <div>
-      <h2 id="drawerTitle">Tu pedido</h2>
-      <p class="drawer-local">Doña Filomena Península</p>
-    </div>
-    <button class="circle-btn" id="drawerClose" aria-label="Cerrar pedido"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  </div>
-
-  <div class="drawer-body" id="drawerBody">
-    <div class="cart-items" id="cartItems"></div>
-    <dl class="resumen" id="resumen" hidden></dl>
-    <div class="upsell" id="upsell" hidden>
-      <p>¿Le sumas algo para tomar?</p>
-      <div class="upsell-row" id="upsellRow"></div>
-    </div>
-
-    <form class="checkout" id="checkout" novalidate>
-      <fieldset class="field">
-        <legend>¿Cómo lo quieres?</legend>
-        <div class="choice" id="modoChoice"></div>
-        <p class="hint" id="modoHint"></p>
-      </fieldset>
-      <fieldset class="field" id="zonaField" hidden>
-        <legend>¿A qué sector va el despacho?</legend>
-        <div class="choice" id="zonaChoice"></div>
-      </fieldset>
-      <label class="field">
-        <span>Tu nombre</span>
-        <input type="text" id="fNombre" autocomplete="name" placeholder="Ej: Camila" required>
-      </label>
-      <label class="field">
-        <span>Tu WhatsApp</span>
-        <input type="tel" id="fTel" autocomplete="tel" placeholder="+56 9 1234 5678" required>
-      </label>
-      <label class="field" id="dirField">
-        <span>Dirección de despacho</span>
-        <textarea id="fDir" rows="2" autocomplete="street-address" placeholder="Calle, número, depto y una referencia"></textarea>
-      </label>
-      <fieldset class="field">
-        <legend>Forma de pago</legend>
-        <div class="choice" id="pagoChoice">
-          <label><input type="radio" name="pago" value="Efectivo" checked><span>Efectivo</span></label>
-          <label><input type="radio" name="pago" value="Transferencia"><span>Transferencia</span></label>
-          <label><input type="radio" name="pago" value="Tarjeta"><span>Tarjeta</span></label>
-        </div>
-      </fieldset>
-      <label class="field">
-        <span>Comentarios <i>(opcional)</i></span>
-        <input type="text" id="fNota" placeholder="Sin cebolla, timbre malo, etc.">
-      </label>
-      <label class="tg-opt"><input type="checkbox" id="fAcepta" checked> Quiero recibir promociones por WhatsApp</label>
-    </form>
-  </div>
-
-  <div class="drawer-ftr">
-    <div class="total"><span>Total estimado</span><b id="cartTotal">$0</b></div>
-    <p class="total-note" id="totalNote"></p>
-    <button class="btn btn-wa" id="sendWa">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
-      Enviar pedido por WhatsApp
-    </button>
-  </div>
-</aside>
-
-<!-- foto ampliada de un producto -->
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbName" aria-hidden="true">
-  <div class="lb-card">
-    <button class="lb-x" id="lbClose" data-close-foto aria-label="Cerrar foto">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    </button>
-    <div class="lb-pic"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
-    <div class="lb-body">
-      <div class="tagrow" id="lbTags"></div>
-      <h3 id="lbName"></h3>
-      <p id="lbDesc"></p>
-      <div class="lb-foot" id="lbFoot"></div>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

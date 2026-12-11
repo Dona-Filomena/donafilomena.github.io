@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pide online · Doña Filomena</title>
+<meta name="description" content="Pide delivery o retiro en Doña Filomena Península: arma tu pedido y envíalo por WhatsApp. Delivery gratis en Península.">
+<meta name="theme-color" content="#120E0C">
+<link rel="canonical" href="https://dona-filomena.github.io/donafilomena.github.io/pedir.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dona-filomena.github.io/donafilomena.github.io/pedir.html">
+<meta property="og:site_name" content="Doña Filomena">
+<meta property="og:title" content="Pide online · Doña Filomena">
+<meta property="og:description" content="Pide delivery o retiro en Doña Filomena Península: arma tu pedido y envíalo por WhatsApp. Delivery gratis en Península.">
+<meta property="og:image" content="https://dona-filomena.github.io/donafilomena.github.io/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/paginas.css">
+</head>
+<body class="mn" data-page="pedir">
+<body>
+<header class="mn-hdr">
+  <div class="mn-hdr-in">
+    <a href="index.html" class="mn-brand" aria-label="Doña Filomena, inicio">
+      <img src="assets/img/logo-sello.svg" alt="" width="40" height="40">
+      <span><b>Doña Filomena</b><small id="mnStatus">Península · Iquique</small></span>
+    </a>
+    <nav class="mn-nav" aria-label="Principal"><a href="carta.html">Carta</a><a href="pedir.html" aria-current="page">Pedir</a><a href="index.html#tangelo">Tangelo</a><a href="trabaja.html">Trabaja con nosotros</a></nav>
+    <button class="mn-cart" id="cartBtn" aria-label="Abrir pedido">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg>
+      <span id="hdrTotal">$0</span><span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+<section class="mn-hero pedir-hero">
+  <div class="mn-hero-in">
+    <p class="kicker light">Delivery y retiro · Península</p>
+    <h1>Pide <em>online</em></h1>
+    <p>Arma tu pedido, envíalo por WhatsApp y el local te confirma el total y el tiempo de entrega.</p>
+    <div class="mn-modo" id="mnModo" role="group" aria-label="¿Cómo quieres tu pedido?">
+      <button data-modo="delivery" aria-pressed="true">🛵 Delivery</button>
+      <button data-modo="retiro" aria-pressed="false">🛍️ Retiro</button>
+    </div>
+    <p class="mn-modo-hint" id="mnModoHint"></p>
+    <p class="mn-zofri">¿Retiras en Mall Zofri? <a href="https://wa.me/56953426548?text=Hola%2C%20quiero%20hacer%20un%20pedido%20para%20retirar%20en%20Do%C3%B1a%20Filomena%20Zofri" target="_blank" rel="noopener">Pide por WhatsApp a Zofri</a> · ¿Una torta? <a href="index.html#tangelo">Encárgala en Tangelo</a></p>
+  </div>
+</section>
+<div class="mn-bar">
+  <div class="mn-bar-in">
+    <label class="mn-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="q" placeholder="Busca: camarón, pizza, mojito…" autocomplete="off" aria-label="Buscar en la carta"></label>
+    <nav class="mn-chips" id="mnChips" aria-label="Categorías"></nav>
+  </div>
+</div>
+<main class="mn-main" id="mnList" tabindex="-1"></main>
+<p class="mn-empty" id="emptySearch" hidden>No encontramos eso en la carta. ¿Lo preguntamos por <a href="#" data-wa-ask>WhatsApp</a>?</p>
+<footer class="mn-ftr">
+  <div class="mn-ftr-in">
+    <div><b>Doña Filomena</b><span>Filomena Valenzuela 298, Península de Cavancha · Mall Zofri, Etapa 7</span></div>
+    <nav><a href="index.html">Inicio</a><a href="carta.html">Carta</a><a href="pedir.html">Pedir</a><a href="index.html#tangelo">Tangelo</a><a href="trabaja.html">Trabaja con nosotros</a><a href="https://www.instagram.com/donafilomenarestaurant/" target="_blank" rel="noopener">Instagram</a></nav>
+    <small>© <span id="yr"></span> Doña Filomena · Precios en pesos chilenos, IVA incluido.</small>
+  </div>
+</footer>
+<button class="fbar" id="fbar" aria-label="Ver mi pedido">
+  <span class="fbar-l"><span class="fbar-n" id="fbarN">0</span> Ver mi pedido</span>
+  <span class="fbar-t" id="fbarT">$0</span>
+</button>
+<!-- CARRITO -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-hdr">
+    <div>
+      <h2 id="drawerTitle">Tu pedido</h2>
+      <p class="drawer-local">Doña Filomena Península</p>
+    </div>
+    <button class="circle-btn" id="drawerClose" aria-label="Cerrar pedido"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+    <div class="cart-items" id="cartItems"></div>
+    <dl class="resumen" id="resumen" hidden></dl>
+    <div class="upsell" id="upsell" hidden>
+      <p>¿Le sumas algo para tomar?</p>
+      <div class="upsell-row" id="upsellRow"></div>
+    </div>
+
+    <form class="checkout" id="checkout" novalidate>
+      <fieldset class="field">
+        <legend>¿Cómo lo quieres?</legend>
+        <div class="choice" id="modoChoice"></div>
+        <p class="hint" id="modoHint"></p>
+      </fieldset>
+      <fieldset class="field" id="zonaField" hidden>
+        <legend>¿A qué sector va el despacho?</legend>
+        <div class="choice" id="zonaChoice"></div>
+      </fieldset>
+      <label class="field">
+        <span>Tu nombre</span>
+        <input type="text" id="fNombre" autocomplete="name" placeholder="Ej: Camila" required>
+      </label>
+      <label class="field">
+        <span>Tu WhatsApp</span>
+        <input type="tel" id="fTel" autocomplete="tel" placeholder="+56 9 1234 5678" required>
+      </label>
+      <label class="field" id="dirField">
+        <span>Dirección de despacho</span>
+        <textarea id="fDir" rows="2" autocomplete="street-address" placeholder="Calle, número, depto y una referencia"></textarea>
+      </label>
+      <fieldset class="field">
+        <legend>Forma de pago</legend>
+        <div class="choice" id="pagoChoice">
+          <label><input type="radio" name="pago" value="Efectivo" checked><span>Efectivo</span></label>
+          <label><input type="radio" name="pago" value="Transferencia"><span>Transferencia</span></label>
+          <label><input type="radio" name="pago" value="Tarjeta"><span>Tarjeta</span></label>
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>Comentarios <i>(opcional)</i></span>
+        <input type="text" id="fNota" placeholder="Sin cebolla, timbre malo, etc.">
+      </label>
+      <label class="tg-opt"><input type="checkbox" id="fAcepta" checked> Quiero recibir promociones por WhatsApp</label>
+    </form>
+  </div>
+
+  <div class="drawer-ftr">
+    <div class="total"><span>Total estimado</span><b id="cartTotal">$0</b></div>
+    <p class="total-note" id="totalNote"></p>
+    <button class="btn btn-wa" id="sendWa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+  </div>
+</aside>
+
+<div class="pm" id="pm" role="dialog" aria-modal="true" aria-labelledby="pmName" aria-hidden="true">
+  <div class="pm-card">
+    <button class="pm-x" id="pmClose" data-close-pm aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <div class="pm-pic" id="pmPic"></div>
+    <div class="pm-body">
+      <div class="tagrow" id="pmTags"></div>
+      <h3 id="pmName"></h3>
+      <p class="pm-desc" id="pmDesc"></p>
+      <p class="pm-cat" id="pmCat"></p>
+      <div class="pm-foot" id="pmFoot"></div>
+    </div>
+  </div>
+</div>
+<a class="wa-float" id="waFloat" href="https://wa.me/56999780334" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/menu.js"></script>
+</body>
+</html>
