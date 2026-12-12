@@ -547,6 +547,41 @@ const REGISTRO = {
 };
 
 /* ============================================================
+   PROMOS Y EVENTOS (sección "Promos y eventos" del inicio)
+   - Se muestran solo entre "desde" y "hasta" (AAAA-MM-DD, hora de Chile).
+     Pasada la fecha "hasta", desaparecen solos.
+   - Sin elementos vigentes, la sección no aparece.
+   - tipo: "promo" o "evento". local: "peninsula", "zofri", "tangelo" o "todos".
+   - img (opcional): foto en assets/img/... · cta (opcional): { texto, url }
+   Ejemplo:
+   { tipo: "evento", titulo: "Música en vivo", desde: "2026-12-18", hasta: "2026-12-19",
+     cuando: "Viernes 19 · 21:00", local: "peninsula", desc: "Banda en la terraza.",
+     img: "assets/img/terraza.webp" },
+   ============================================================ */
+const EVENTOS = [
+];
+
+/* ============================================================
+   EMPRESAS (B2B) · sección "¿Eres empresa?" en trabaja.html
+   - activo: false = el servicio se oculta sin borrarlo
+   ============================================================ */
+const EMPRESAS = {
+  whatsapp: "56978718675",              // WhatsApp que recibe cotizaciones de empresas
+  telefono: "+56 9 7871 8675",
+  correo: "pizzeriafilomena@gmail.com",
+  servicios: [
+    { id: "convenio", icono: "🍽️", titulo: "Convenio de almuerzo en Zofri", activo: true,
+      desc: "Menú del día para tu equipo con precio especial por convenio. Pides por WhatsApp y retiras en Mall Zofri, Etapa 7, sin esperar." },
+    { id: "reunion", icono: "🥟", titulo: "Pack reunión", activo: true,
+      desc: "Empanadas de horno y bebidas para reuniones, capacitaciones y visitas de clientes, desde 24 unidades." },
+    { id: "coffee", icono: "☕", titulo: "Coffee break", activo: true,
+      desc: "Café de grano, porciones de torta Tangelo y dulces para tu evento, taller o directorio." },
+    { id: "tortas", icono: "🎂", titulo: "Tortas para el equipo", activo: true,
+      desc: "Cumpleaños y celebraciones con tortas Tangelo para 15, 20 o 30 personas, con delivery o retiro." }
+  ]
+};
+
+/* ============================================================
    TRABAJA CON NOSOTROS (trabaja.html)
    - activo: false = el puesto se oculta sin borrarlo
    - Para agregar un puesto, copia un bloque y cambia los textos.

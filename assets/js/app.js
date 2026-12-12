@@ -589,9 +589,38 @@
     }, 5200);
   }
 
+  /* ---------- promos y eventos (data.js > EVENTOS) ---------- */
+  function hoyCL() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date()); }
+    catch { return new Date().toISOString().slice(0, 10); }
+  }
+  function renderEventos() {
+    const sec = $("#eventos");
+    if (!sec || typeof EVENTOS === "undefined") return;
+    const hoy = hoyCL();
+    const LUGAR = { peninsula: "Península", zofri: "Mall Zofri", tangelo: "Tangelo", todos: "Todos los locales" };
+    const lista = EVENTOS.filter(e => e && e.titulo && (!e.desde || e.desde <= hoy) && (!e.hasta || e.hasta >= hoy))
+      .sort((a, b) => (a.desde || "").localeCompare(b.desde || ""));
+    if (!lista.length) { sec.hidden = true; return; }
+    $("#evGrid").innerHTML = lista.map(e => {
+      const ctaUrl = e.cta && /^(https:\/\/|#|[a-z0-9-]+\.html)/i.test(e.cta.url || "") ? e.cta.url : "";
+      return `<article class="ev ${e.img ? "has-img" : ""}">
+        ${e.img ? `<img src="${esc(e.img)}" alt="" loading="lazy" decoding="async">` : ""}
+        <div class="ev-body">
+          <p class="ev-tag">${e.tipo === "evento" ? "Evento" : "Promo"}${LUGAR[e.local] ? " · " + LUGAR[e.local] : ""}</p>
+          <h3>${esc(e.titulo)}</h3>
+          ${e.cuando ? `<p class="ev-when">${esc(e.cuando)}</p>` : ""}
+          ${e.desc ? `<p>${esc(e.desc)}</p>` : ""}
+          ${ctaUrl ? `<a class="link-arrow" href="${esc(ctaUrl)}"${ctaUrl.startsWith("https") ? ' target="_blank" rel="noopener"' : ""}>${esc(e.cta.texto || "Ver más")}</a>` : ""}
+        </div></article>`;
+    }).join("");
+    sec.hidden = false;
+  }
+
   $("#statCarta").textContent = "+" + Math.floor(MENU.length / 10) * 10;
   $("#waFloat").href = waLink(LOCAL.whatsapp);
 
+  renderEventos();
   renderLocales();
   renderReviews();
   renderIG();

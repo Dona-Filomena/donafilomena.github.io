@@ -102,6 +102,50 @@
     location.href = `mailto:${c.correo}?subject=${encodeURIComponent(`Postulación: ${m.puesto} · ${m.nombre}`)}&body=${encodeURIComponent(m.txt.replace(/\*/g, ""))}`;
   });
 
+  // empresas (B2B)
+  if (typeof EMPRESAS !== "undefined" && $("#empresas")) {
+    const E = EMPRESAS, srv = E.servicios.filter(s => s.activo);
+    $("#b2bServicios").innerHTML = srv.map(s => `
+      <article class="b2b-card"><span aria-hidden="true">${s.icono}</span><h3>${esc(s.titulo)}</h3><p>${esc(s.desc)}</p>
+        <a class="link-arrow" href="#b2bForm" data-b2b="${s.id}">Cotizar</a></article>`).join("");
+    $("#b2bServicio").innerHTML = srv.map(s => `<option value="${s.id}">${esc(s.titulo)}</option>`).join("") +
+      `<option value="otro">Otro / evento a medida</option>`;
+    $("#b2bContact").innerHTML =
+      `<li><span>WhatsApp empresas</span><a href="${waLink(E.whatsapp, "Hola, escribo de una empresa y quiero cotizar con Doña Filomena")}" target="_blank" rel="noopener">${esc(E.telefono)}</a></li>` +
+      (E.correo ? `<li><span>Correo</span><a href="mailto:${esc(E.correo)}?subject=${encodeURIComponent("Cotización empresa")}">${esc(E.correo)}</a></li>` : "") +
+      `<li><span>Locales</span><a href="index.html#locales">Península y Mall Zofri</a></li>`;
+    $("#b2bMailBtn").hidden = !E.correo;
+
+    document.addEventListener("click", e => {
+      const a = e.target.closest("[data-b2b]");
+      if (a) $("#b2bServicio").value = a.dataset.b2b;
+    });
+
+    const b2bMsg = () => {
+      const v = id => $(id).value.trim();
+      if (!v("#b2bEmpresa")) { err($("#b2bEmpresa"), "Escribe el nombre de la empresa"); return null; }
+      if (!v("#b2bNombre")) { err($("#b2bNombre"), "Escribe tu nombre"); return null; }
+      if (v("#b2bTel").replace(/\D/g, "").length < 8) { err($("#b2bTel"), "Escribe un teléfono de contacto"); return null; }
+      const sel = $("#b2bServicio"), servicio = sel.options[sel.selectedIndex].text;
+      const L = [`Hola, quiero cotizar *${servicio}* para mi empresa.`, "", `*Empresa:* ${v("#b2bEmpresa")}`, `*Contacto:* ${v("#b2bNombre")}`, `*Teléfono:* ${v("#b2bTel")}`];
+      if (v("#b2bMail")) L.push(`*Correo:* ${v("#b2bMail")}`);
+      if (v("#b2bPersonas")) L.push(`*Personas:* ${v("#b2bPersonas")}`);
+      if (v("#b2bFecha")) L.push(`*Fecha:* ${v("#b2bFecha").split("-").reverse().join("-")}`);
+      if (v("#b2bDetalle")) L.push(`*Detalles:* ${v("#b2bDetalle")}`);
+      return { empresa: v("#b2bEmpresa"), servicio, txt: L.join("\n") };
+    };
+    $("#b2bForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const m = b2bMsg(); if (!m) return;
+      const url = waLink(E.whatsapp, m.txt);
+      const w = window.open(url, "_blank", "noopener"); if (!w) location.href = url;
+    });
+    $("#b2bMailBtn").addEventListener("click", () => {
+      const m = b2bMsg(); if (!m || !E.correo) return;
+      location.href = `mailto:${E.correo}?subject=${encodeURIComponent(`Cotización empresa: ${m.servicio} · ${m.empresa}`)}&body=${encodeURIComponent(m.txt.replace(/\*/g, ""))}`;
+    });
+  }
+
   const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
   const wa = $("#waFloat"); if (wa) wa.href = waLink(c.whatsapp);
   const st = $("#mnStatus"); if (st) st.textContent = "Península · Zofri · Tangelo";

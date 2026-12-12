@@ -90,6 +90,7 @@
   <a href="#locales">Locales</a>
   <a href="#tangelo">Tangelo</a>
   <a href="trabaja.html">Trabaja con nosotros</a>
+  <a href="trabaja.html#empresas">Empresas</a>
   <a href="#ubicacion">Contacto</a>
 </div>
 
@@ -146,6 +147,15 @@
     <img src="assets/img/terraza.webp" alt="" loading="lazy">
     <small>Únete al equipo</small><b>Trabaja con nosotros</b><span>Buscamos garzones part-time. Puestos en Península, Zofri y Tangelo.</span><i>Ver puestos →</i>
   </a>
+</section>
+
+<!-- PROMOS Y EVENTOS (datos en data.js → EVENTOS; se oculta si no hay vigentes) -->
+<section class="sec eventos" id="eventos" hidden>
+  <div class="sec-head">
+    <p class="kicker">Promos y eventos</p>
+    <h2>Lo que se viene en <em>Filomena</em></h2>
+  </div>
+  <div class="ev-grid" id="evGrid"></div>
 </section>
 
 <!-- LOCALES -->
@@ -231,9 +241,10 @@
       <label class="field"><span>Tu nombre</span><input type="text" id="tgNombre" autocomplete="name" required></label>
       <label class="field"><span>Tu WhatsApp</span><input type="tel" id="tgTel" autocomplete="tel" placeholder="+56 9 1234 5678" required></label>
       <label class="field"><span>Mensaje en la torta <i>(opcional)</i></span><input type="text" id="tgNota" placeholder="Feliz cumpleaños Sofi"></label>
-      <label class="tg-opt"><input type="checkbox" id="tgAcepta" checked> Quiero recibir promociones de Tangelo por WhatsApp</label>
+      <label class="tg-opt"><input type="checkbox" id="tgAcepta"> Quiero recibir promociones de Tangelo por WhatsApp</label>
       <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar encargo por WhatsApp</button>
       <p class="hint">Tangelo te confirma precio, disponibilidad y hora de entrega.</p>
+      <p class="aviso-datos">Guardamos tu nombre, teléfono y encargo solo para gestionar tu pedido.</p>
     </form>
   </div>
 </section>
@@ -356,7 +367,7 @@
       <div><h4>Contacto</h4><p><a href="https://wa.me/56999780334" target="_blank" rel="noopener">WhatsApp +56 9 9978 0334</a><br><a href="tel:+56978718675">Pedidos +56 9 7871 8675</a><br><a href="tel:+56572311235">Fijo (57) 231 1235</a><br><a href="https://www.instagram.com/donafilomenarestaurant/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/donafilomenarestaurant/" target="_blank" rel="noopener">Facebook</a><br><a href="assets/carta-dona-filomena.pdf" target="_blank" rel="noopener">Descargar carta (PDF)</a></p></div>
     </div>
   </div>
-  <p class="ftr-bottom">© <span id="yr"></span> Doña Filomena · Hecho con cariño en Cavancha · <a href="trabaja.html">Trabaja con nosotros</a> · <a href="creditos.html">Créditos de fotos</a></p>
+  <p class="ftr-bottom">© <span id="yr"></span> Doña Filomena · Hecho con cariño en Cavancha · <a href="trabaja.html">Trabaja con nosotros</a> · <a href="trabaja.html#empresas">Empresas</a> · <a href="creditos.html">Créditos de fotos</a></p>
 </footer>
 
 <!-- WhatsApp flotante -->
