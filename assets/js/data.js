@@ -67,9 +67,9 @@ const LOCALES = {
 
 /* Happy Hour (Península) */
 const HAPPY_HOUR = {
-  dias: [1, 2, 3, 4], desde: "13:00", hasta: "21:00",
-  texto: "Lun – Jue · 13:00 a 21:00",
-  promo: "3x2 en schop de 500 cc seleccionados y promos en sour, mojitos y destilados"
+  dias: [1, 2, 3], desde: "13:00", hasta: "19:00",
+  texto: "Lun – Mié · 13:00 a 19:00",
+  promo: "Promos en sour, mojitos y destilados"
 };
 
 /* Cargos que se suman al pedido para llevar o con delivery (Península).
