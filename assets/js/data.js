@@ -40,7 +40,7 @@ const LOCALES = {
     horarioTexto: [["Dom – Jue", "12:00 – 00:00"], ["Vie – Sáb", "12:00 – 01:00"]],
     entrega: ["delivery", "retiro"],
     notaDelivery: "Delivery gratis en Península · resto de Iquique $3.500",
-    destacados: ["Terraza con música en vivo", "Zona infantil (ticket $3.000)", "Bar y Happy Hour", "Menú del día Lun–Jue", "Delivery gratis en Península"]
+    destacados: ["Terraza con música en vivo", "Zona infantil (ticket $3.000)", "Bar y Happy Hour", "Delivery gratis en Península"] /* después del verano: volver a agregar "Menú del día Lun–Jue" */
   },
   zofri: {
     id: "zofri",
@@ -79,7 +79,7 @@ const HAPPY_HOUR = {
 const CARGOS = { empaque: 0, cajaPizza: 500, deliveryFuera: 3500 };
 
 const CATEGORIAS = [
-  { id: "ejecutivo", nombre: "Menú del día",        sub: "Lunes a jueves · 12:00 a 16:00" },
+  { id: "ejecutivo", nombre: "Menú del día",        sub: "Lunes a jueves · 12:00 a 16:00", oculto: true }, /* fuera por el verano: quita oculto para volver a mostrarlo */
   { id: "fritas",    nombre: "Empanadas fritas",    sub: "Un 21 de Mayo sin empanadas no es 21 de Mayo. Y un día cualquiera, tampoco.", pre: "Empanada frita" },
   { id: "horno",     nombre: "Empanadas de horno",  sub: "La de pino es la más pedida de la casa", pre: "Empanada de horno" },
   { id: "sinenvidia",nombre: "Las Sin Envidia",     sub: "Nuestras empanadas de horno en formato para compartir… o no" },
@@ -496,6 +496,14 @@ const MENU = [
   { id: "ds18", cat: "vinos", nm: "Bajativo",                       precio: 4500, desc: "Araucano, menta, manzanilla, amaretto, Jägermeister o crema de tequila" },
   { id: "ds19", cat: "vinos", nm: "Mini Bajativo",                  precio: 1800 }
 ];
+
+/* Categorías con oculto: true no se muestran, ni sus platos (se ocultan sin borrarlos). */
+for (let i = CATEGORIAS.length - 1; i >= 0; i--) {
+  if (!CATEGORIAS[i].oculto) continue;
+  const id = CATEGORIAS[i].id;
+  CATEGORIAS.splice(i, 1);
+  for (let j = MENU.length - 1; j >= 0; j--) if (MENU[j].cat === id) MENU.splice(j, 1);
+}
 
 /* Sugerencias del carrito cuando no hay bebida */
 const SUGERENCIAS = ["b1", "b5", "b8"];
