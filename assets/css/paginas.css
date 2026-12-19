@@ -152,9 +152,10 @@ body.mn{
 
 /* ---------- carrito en tema oscuro: el cajón queda claro ---------- */
 .mn .drawer,.mn .toast{
-  --bg:#FBF3E6;--card:#FFFBF4;--ink:#2B1810;--ink-2:#5B3A25;--ink-3:#8A6448;--line:rgba(43,24,16,.12);--line-2:rgba(43,24,16,.07);
+  --bg:#FBF3E6;--bg-2:#F5E6CF;--bg-3:#EBD3AE;--card:#FFFBF4;--ink:#2B1810;--ink-2:#5B3A25;--ink-3:#8A6448;--line:rgba(43,24,16,.12);--line-2:rgba(43,24,16,.07);
   color:var(--ink)
 }
+.mn .drawer{color-scheme:light}
 .mn .drawer .price{color:var(--ink)}
 .mn .drawer .step{background:var(--ink);color:var(--bg)}
 .mn .fbar{background:var(--acc);color:#1a120c}
@@ -286,3 +287,17 @@ body.mn{
 .b2b-card p{font-size:14px;color:var(--ink-2)}
 .b2b-card .link-arrow{margin-top:auto;color:var(--acc);font-weight:800}
 .mn .field input[type=date]{background:var(--bg-2);border-color:var(--line);color:var(--ink);color-scheme:dark}
+
+/* ---------- campos en tema oscuro: texto claro siempre visible (iPhone/Safari y autocompletado) ---------- */
+body.mn{color-scheme:dark}
+.mn .field input[type=text],.mn .field input[type=tel],.mn .field input[type=email],.mn .field input[type=date],.mn .field select,.mn .field textarea,.mn-search input{
+  color:var(--ink);-webkit-text-fill-color:var(--ink);caret-color:var(--acc);
+}
+.mn-search input{-webkit-appearance:none;appearance:none}
+.mn .field input::placeholder,.mn .field textarea::placeholder,.mn-search input::placeholder{color:var(--ink-3);-webkit-text-fill-color:var(--ink-3);opacity:1}
+.mn .field input:-webkit-autofill,.mn .field input:-webkit-autofill:hover,.mn .field input:-webkit-autofill:focus,
+.mn .field textarea:-webkit-autofill,.mn .field textarea:-webkit-autofill:focus,.mn .field select:-webkit-autofill,.mn-search input:-webkit-autofill{
+  -webkit-text-fill-color:var(--ink);caret-color:var(--acc);
+  -webkit-box-shadow:0 0 0 1000px var(--bg-2) inset;box-shadow:0 0 0 1000px var(--bg-2) inset;
+}
+.mn .field.err input:-webkit-autofill,.mn .field.err textarea:-webkit-autofill{border-color:var(--red)}
