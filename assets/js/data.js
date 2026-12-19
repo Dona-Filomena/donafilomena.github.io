@@ -107,12 +107,12 @@ const CATEGORIAS = [
 
 const MENU = [
   /* ---------- MENÚ DEL DÍA ---------- */
-  { id: "me1", cat: "ejecutivo", nm: "Menú del día", precio: 14900, tags: ["pedido"], desc: "Entrada: empanada Sin Envidia al horno o consomé de ave. Fondo: plateada al jugo, salteado de pollo, fetuccini al pesto o boloñesa, o corvinilla a la plancha o frita. Bebestible: limonada o Sprite zero. Postre del día." },
+  { id: "me1", cat: "ejecutivo", nm: "Menú del día", precio: 14900, desc: "Entrada: empanada Sin Envidia al horno o consomé de ave. Fondo: plateada al jugo, salteado de pollo, fetuccini al pesto o boloñesa, o corvinilla a la plancha o frita. Bebestible: limonada o Sprite zero. Postre del día." },
 
   /* ---------- EMPANADAS FRITAS ---------- */
   { id: "ef1",  cat: "fritas", nm: "Camarón Queso",        precio: 4500, tags: ["pedido"], desc: "La frita más pedida" },
-  { id: "ef8",  cat: "fritas", nm: "Pino de Marisco",      precio: 3400, tags: ["pedido"], desc: "Surtido de mariscos" },
-  { id: "ef18", cat: "fritas", nm: "Queso",                precio: 2600, tags: ["pedido"] },
+  { id: "ef8",  cat: "fritas", nm: "Pino de Marisco",      precio: 3400, desc: "Surtido de mariscos" },
+  { id: "ef18", cat: "fritas", nm: "Queso",                precio: 2600, },
   { id: "ef2",  cat: "fritas", nm: "Camarón al Pil Pil",   precio: 4700 },
   { id: "ef3",  cat: "fritas", nm: "Loco Queso",           precio: 4500 },
   { id: "ef4",  cat: "fritas", nm: "Pulpo Queso",          precio: 4500 },
@@ -136,8 +136,8 @@ const MENU = [
 
   /* ---------- EMPANADAS DE HORNO ---------- */
   { id: "eh1",  cat: "horno", nm: "Pino",                       precio: 3800, tags: ["pedido"], img: "assets/img/platos/empanadas-horno.webp", desc: "La más pedida de la casa" },
-  { id: "eh2",  cat: "horno", nm: "Mechada Queso",              precio: 3800, tags: ["pedido"] },
-  { id: "eh6",  cat: "horno", nm: "Ají de Gallina",             precio: 3800, tags: ["pedido"] },
+  { id: "eh2",  cat: "horno", nm: "Mechada Queso",              precio: 3800, },
+  { id: "eh6",  cat: "horno", nm: "Ají de Gallina",             precio: 3800, },
   { id: "eh3",  cat: "horno", nm: "Pollo Queso",                precio: 3800 },
   { id: "eh5",  cat: "horno", nm: "Pastel de Choclo",           precio: 3800 },
   { id: "eh4",  cat: "horno", nm: "Pollo Queso Champiñón",      precio: 3800 },
@@ -159,8 +159,8 @@ const MENU = [
 
   /* ---------- PIZZAS FAMILIARES ---------- */
   { id: "pz2",  cat: "pizzas", nm: "Azapa",           precio: 19900, tags: ["pedido"], desc: "Tomate, aceitunas de Azapa, queso de cabra, albahaca y orégano" },
-  { id: "pz6",  cat: "pizzas", nm: "Del Norte",       precio: 19900, tags: ["pedido"], desc: "Chorizo español, tocino, carne, aceitunas de Azapa y orégano" },
-  { id: "pz15", cat: "pizzas", nm: "Napolitana",      precio: 18900, tags: ["pedido"], desc: "Tomate, queso, jamón cocido y aceituna" },
+  { id: "pz6",  cat: "pizzas", nm: "Del Norte",       precio: 19900, desc: "Chorizo español, tocino, carne, aceitunas de Azapa y orégano" },
+  { id: "pz15", cat: "pizzas", nm: "Napolitana",      precio: 18900, desc: "Tomate, queso, jamón cocido y aceituna" },
   { id: "pz1",  cat: "pizzas", nm: "Cavanchina",      precio: 19900, desc: "Tomate, camarón, parmesano, rúcula y orégano" },
   { id: "pz7",  cat: "pizzas", nm: "Paibizabay",      precio: 19900, desc: "Champiñones, morrón rojo, salame ahumado, palta y orégano" },
   { id: "pz5",  cat: "pizzas", nm: "Caleta de Queso", precio: 20900, desc: "Mantecoso, queso de cabra, mozzarella, parmesano y orégano" },
@@ -177,9 +177,9 @@ const MENU = [
   { id: "pz17", cat: "pizzas", nm: "Arma tu pizza",   precio: 11000, desc: "Masa a la piedra familiar con salsa de tomate, queso mantecoso y orégano + los ingredientes que elijas (se suman al confirmar)" },
 
   /* ---------- SÁNDWICHES Y HAMBURGUESAS ---------- */
-  { id: "sw10", cat: "sandwich", nm: "Italiano",                  precio: 9000, tags: ["pedido"], desc: "Carne de res, tomate, palta y mayonesa" },
-  { id: "sw2",  cat: "sandwich", nm: "Hamburguesa Esmeralda",     precio: 9900, tags: ["pedido"], desc: "Casera rellena de queso, tomate, aros de cebolla crispy, lechuga y palta" },
-  { id: "sw13", cat: "sandwich", nm: "Barros Luco",               precio: 8800, tags: ["pedido"], desc: "Carne de res y queso fundido" },
+  { id: "sw10", cat: "sandwich", nm: "Italiano",                  precio: 9000, desc: "Carne de res, tomate, palta y mayonesa" },
+  { id: "sw2",  cat: "sandwich", nm: "Hamburguesa Esmeralda",     precio: 9900, desc: "Casera rellena de queso, tomate, aros de cebolla crispy, lechuga y palta" },
+  { id: "sw13", cat: "sandwich", nm: "Barros Luco",               precio: 8800, desc: "Carne de res y queso fundido" },
   { id: "sw1",  cat: "sandwich", nm: "Hamburguesa Doña Filomena", precio: 9900, desc: "Casera, rellena de queso, lechuga, tomate, palta y pepinillo" },
   { id: "sw3",  cat: "sandwich", nm: "Hamburguesa Vegetariana",   precio: 9900, desc: "De legumbres o quinoa, lechuga, tomate, palta y pepinillo" },
   { id: "sw4",  cat: "sandwich", nm: "Salmón de la Península",    precio: 9900, desc: "Salmón a la plancha, pepinillo dill, cebolla morada y mayonesa con ajo" },
@@ -199,7 +199,7 @@ const MENU = [
 
   /* ---------- PARA COMPARTIR ---------- */
   { id: "tb2",  cat: "tablas", nm: "Tabla Tres Carnes",       precio: 34000, tags: ["pedido"], img: "assets/img/platos/tabla-tres-carnes.webp", desc: "Carne salteada, pollo apanado y pescado frito, con papas doradas y salsa de la casa" },
-  { id: "tb6",  cat: "tablas", nm: "Chorrillana para 2",      precio: 25200, tags: ["pedido"], desc: "Papas fritas, carne, pollo, chorizo, cebolla, pimentón y huevos fritos" },
+  { id: "tb6",  cat: "tablas", nm: "Chorrillana para 2",      precio: 25200, desc: "Papas fritas, carne, pollo, chorizo, cebolla, pimentón y huevos fritos" },
   { id: "tb1",  cat: "tablas", nm: "Jardín del Mar",          precio: 42000, img: "assets/img/platos/jardin-del-mar.webp", desc: "Tabla caliente: calamar a la romana, perlán de pescado, ceviche a la parrilla, pulpo al pil pil, camarones al ajillo, papas doradas y pan de ajo" },
   { id: "tb3",  cat: "tablas", nm: "Chicharrón de Mariscos",  precio: 34000, desc: "Calamar, camarones, pulpo, pescado, perlán y salmón rebozados y fritos, con papas doradas y ensalada criolla. Para 3." },
   { id: "tb5",  cat: "tablas", nm: "Chorrillana para 4",      precio: 34000, desc: "Papas fritas, carne, pollo, chorizo, cebolla, pimentón y huevos fritos" },
@@ -225,7 +225,7 @@ const MENU = [
   { id: "cv20", cat: "entradas", nm: "Copa de Leche de Tigre", precio: 6900 },
 
   /* ---------- CEVICHES ---------- */
-  { id: "cv2",  cat: "ceviches", nm: "Ceviche Peruano",                 precio: 17900, tags: ["pedido"], desc: "Dorado fresco marinado en limón sutil y leche de tigre, con cebolla morada y chicharrón de pescado" },
+  { id: "cv2",  cat: "ceviches", nm: "Ceviche Peruano",                 precio: 17900, desc: "Dorado fresco marinado en limón sutil y leche de tigre, con cebolla morada y chicharrón de pescado" },
   { id: "cv8r", cat: "ceviches", nm: "Ceviche a lo Rico · reineta",     precio: 17900, tags: ["pedido"], img: "assets/img/platos/ceviche-a-lo-rico.webp", desc: "Pescado, pulpo, camarones, cilantro, apio, queso de cabra y cebolla morada" },
   { id: "cv8",  cat: "ceviches", nm: "Ceviche a lo Rico · corvinilla",  precio: 16900, img: "assets/img/platos/ceviche-a-lo-rico.webp", desc: "Pescado, pulpo, camarones, cilantro, apio, queso de cabra y cebolla morada" },
   { id: "cv3r", cat: "ceviches", nm: "Ceviche Puerto Perú · reineta",   precio: 17900, desc: "Pescado, choclo, camote, cebolla morada, rocoto, maíz serrano y cilantro" },
@@ -241,9 +241,9 @@ const MENU = [
   { id: "tb4",  cat: "ceviches", nm: "Trilogía de Ceviches",            precio: 33000, desc: "Elige tus tres ceviches preferidos, con pan de ajo y salsa de la casa" },
 
   /* ---------- GREDAS ---------- */
-  { id: "gr5",  cat: "gredas", nm: "Paila Marina",       precio: 14000, tags: ["pedido"] },
-  { id: "gr1",  cat: "gredas", nm: "Pastel de Choclo",   precio: 13000, tags: ["pedido"] },
-  { id: "gr2",  cat: "gredas", nm: "Pastel de Jaiba",    precio: 15000, tags: ["pedido"] },
+  { id: "gr5",  cat: "gredas", nm: "Paila Marina",       precio: 14000, },
+  { id: "gr1",  cat: "gredas", nm: "Pastel de Choclo",   precio: 13000, },
+  { id: "gr2",  cat: "gredas", nm: "Pastel de Jaiba",    precio: 15000, },
   { id: "gr3",  cat: "gredas", nm: "Pastel de Papas",    precio: 15500, img: "assets/img/platos/pastel-de-papas.webp" },
   { id: "gr8",  cat: "gredas", nm: "Chupe de Marisco o Camarón",   precio: 15000 },
   { id: "gr6",  cat: "gredas", nm: "Chupe de Pulpo",     precio: 16000 },
@@ -253,9 +253,9 @@ const MENU = [
   { id: "gr10", cat: "gredas", nm: "Consomé de Ave",     precio: 6600 },
 
   /* ---------- DEL MAR ---------- */
-  { id: "p3",  cat: "pescados", nm: "Salmón a la Plancha",          precio: 19000, tags: ["pedido"], desc: "Con una guarnición a elección" },
-  { id: "p10", cat: "pescados", nm: "Dorado a la Plancha",          precio: 20000, tags: ["pedido"], desc: "Con una guarnición a elección" },
-  { id: "p1",  cat: "pescados", nm: "Reineta Frita o a la Plancha", precio: 18500, tags: ["pedido"], desc: "Con una guarnición a elección" },
+  { id: "p3",  cat: "pescados", nm: "Salmón a la Plancha",          precio: 19000, desc: "Con una guarnición a elección" },
+  { id: "p10", cat: "pescados", nm: "Dorado a la Plancha",          precio: 20000, desc: "Con una guarnición a elección" },
+  { id: "p1",  cat: "pescados", nm: "Reineta Frita o a la Plancha", precio: 18500, desc: "Con una guarnición a elección" },
   { id: "p2",  cat: "pescados", nm: "Reineta de la Casa",           precio: 19000, desc: "A la plancha, cubierta con papa rosti y tocino, con ensalada verde" },
   { id: "p9",  cat: "pescados", nm: "Albacora Frita o a la Plancha", precio: 19500, desc: "Con una guarnición a elección" },
   { id: "p5",  cat: "pescados", nm: "Corvina de la Casa",           precio: 20000, desc: "A la plancha, cubierta con papa rosti y tocino, con ensalada verde" },
@@ -270,8 +270,8 @@ const MENU = [
   { id: "p13", cat: "pescados", nm: "Perlán de Reineta",            precio: 14500 },
 
   /* ---------- RISOTTOS Y PASTAS ---------- */
-  { id: "pa11", cat: "pastas", nm: "Fetuccini a Elección",     precio: 15500, tags: ["pedido"], desc: "Boloñesa, pesto, alfredo, verduras o huancaína" },
-  { id: "pa8",  cat: "pastas", nm: "Fetuccini Margarita",      precio: 16000, tags: ["pedido"], desc: "Salsa blanca y surtido de mariscos" },
+  { id: "pa11", cat: "pastas", nm: "Fetuccini a Elección",     precio: 15500, desc: "Boloñesa, pesto, alfredo, verduras o huancaína" },
+  { id: "pa8",  cat: "pastas", nm: "Fetuccini Margarita",      precio: 16000, desc: "Salsa blanca y surtido de mariscos" },
   { id: "pa1",  cat: "pastas", nm: "Pulpo Teriyaki con Risotto Picante", precio: 22500, img: "assets/img/platos/pulpo-teriyaki.webp", desc: "Risotto picante coronado con pulpo a la parrilla bañado en salsa teriyaki" },
   { id: "pa3",  cat: "pastas", nm: "Lasaña",                   precio: 17500, img: "assets/img/platos/lasana.webp", desc: "Vegetariana o boloñesa" },
   { id: "pa4",  cat: "pastas", nm: "Fetuccini Especial",       precio: 20000, desc: "Camarón, salmón y calamar" },
@@ -280,8 +280,8 @@ const MENU = [
   { id: "pa9",  cat: "pastas", nm: "Risotto Clásico o Margarita", precio: 16000, desc: "Clásico de champiñón y queso, o margarita con surtido de mariscos" },
 
   /* ---------- DE LA TIERRA + PARRILLADAS ---------- */
-  { id: "cr8",  cat: "carnes", nm: "Lomo Vetado",               precio: 16900, tags: ["pedido"], desc: "Con una guarnición a elección" },
-  { id: "cr13", cat: "carnes", nm: "Pollo Grillé",              precio: 16000, tags: ["pedido"], desc: "Pechuga a la plancha con una guarnición a elección" },
+  { id: "cr8",  cat: "carnes", nm: "Lomo Vetado",               precio: 16900, desc: "Con una guarnición a elección" },
+  { id: "cr13", cat: "carnes", nm: "Pollo Grillé",              precio: 16000, desc: "Pechuga a la plancha con una guarnición a elección" },
   { id: "cr5",  cat: "carnes", nm: "Lomo Salteado",             precio: 20000, tags: ["pedido"], img: "assets/img/platos/lomo-salteado.webp", desc: "Cortes de carne de res, cebolla, tomate y pimentón salteados, con papas fritas y arroz" },
   { id: "cr3",  cat: "carnes", nm: "Lomo Vetado a lo Pobre",    precio: 22000, desc: "A la plancha, con arroz, cebolla salteada, huevo frito y papas fritas" },
   { id: "cr7",  cat: "carnes", nm: "Lomo Vetado a lo Rico",     precio: 18000, desc: "Con tocino ahumado, ensalada de hojas verdes y palta" },
@@ -307,8 +307,8 @@ const MENU = [
   { id: "cr20", cat: "carnes", nm: "Parrillada Premium",        precio: 88000, img: "assets/img/platos/parrillada.webp", desc: "Para 4: lomo vetado, chuletas de cerdo, pollo, longanizas, prietas y chunchules. Incluye 2 agregados y papas cocidas" },
 
   /* ---------- ENSALADAS Y AGREGADOS ---------- */
-  { id: "en5",  cat: "ensaladas", nm: "César Valenzuela",     precio: 10000, tags: ["pedido"], desc: "Salsa césar, pollo grillé, crutones y parmesano" },
-  { id: "en1",  cat: "ensaladas", nm: "Marinera",             precio: 13000, tags: ["pedido"], img: "assets/img/platos/ensalada-marinera.webp", desc: "Salmón marinado, camarones, espinaca, palta y aceitunas" },
+  { id: "en5",  cat: "ensaladas", nm: "César Valenzuela",     precio: 10000, desc: "Salsa césar, pollo grillé, crutones y parmesano" },
+  { id: "en1",  cat: "ensaladas", nm: "Marinera",             precio: 13000, img: "assets/img/platos/ensalada-marinera.webp", desc: "Salmón marinado, camarones, espinaca, palta y aceitunas" },
   { id: "en9",  cat: "ensaladas", nm: "César con Camarones",  precio: 15000 },
   { id: "en2",  cat: "ensaladas", nm: "Alianza",              precio: 12000, img: "assets/img/platos/ensalada-alianza.webp", desc: "Timbal de quinoa con palta y camarones salteados" },
   { id: "en3",  cat: "ensaladas", nm: "Del Huerto",           precio: 11000, img: "assets/img/platos/ensalada-del-huerto.webp", desc: "Lechuga, palta, tomate, palmito, queso de cabra, champiñón y albahaca" },
@@ -327,15 +327,15 @@ const MENU = [
   { id: "ag5",  cat: "ensaladas", nm: "Pan de Ajo o Camote",  precio: 2000 },
 
   /* ---------- PARA LOS NIÑOS ---------- */
-  { id: "ni1", cat: "ninos", nm: "Nuggets",       precio: 6900, tags: ["pedido"], desc: "Seis nuggets con arroz o papas fritas" },
+  { id: "ni1", cat: "ninos", nm: "Nuggets",       precio: 6900, desc: "Seis nuggets con arroz o papas fritas" },
   { id: "ni2", cat: "ninos", nm: "Brochetas",     precio: 6900, desc: "Pollo y vienesa con arroz o papas fritas" },
   { id: "ni3", cat: "ninos", nm: "Fetuccini",     precio: 6900, desc: "Alfredo, boloñesa o pesto" },
   { id: "ni4", cat: "ninos", nm: "Hamburguesa",   precio: 6900, desc: "Hamburguesa casera con tomate, lechuga, queso mantecoso y papas fritas" },
 
   /* ---------- POSTRES ---------- */
   { id: "po3",  cat: "postres", nm: "Porción de Torta",        precio: 4900, tags: ["pedido"], img: "assets/img/postres.webp", desc: "Amor, chocolate especial, moka, italiana, alpina, 7 sabores, zanahoria nuez, tres leches o tiramisú" },
-  { id: "po10", cat: "postres", nm: "Pie de Limón",            precio: 4500, tags: ["pedido"] },
-  { id: "po9",  cat: "postres", nm: "Cheesecake",              precio: 4500, tags: ["pedido"], desc: "Frutos rojos o maracuyá" },
+  { id: "po10", cat: "postres", nm: "Pie de Limón",            precio: 4500, },
+  { id: "po9",  cat: "postres", nm: "Cheesecake",              precio: 4500, desc: "Frutos rojos o maracuyá" },
   { id: "po1",  cat: "postres", nm: "Copa de Postre Tres Leches", precio: 4900, img: "assets/img/platos/tres-leches.webp" },
   { id: "po2",  cat: "postres", nm: "Copa de Postre Tiramisú", precio: 4900, img: "assets/img/platos/tiramisu.webp" },
   { id: "po5",  cat: "postres", nm: "Brownie con Helado",      precio: 4900 },
@@ -351,8 +351,8 @@ const MENU = [
   { id: "po17", cat: "postres", nm: "Alfajor de Chocolate",    precio: 1000 },
 
   /* ---------- CAFÉ Y TÉ ---------- */
-  { id: "cf8",  cat: "cafe", nm: "Té de Hoja",       precio: 2900, tags: ["pedido"], img: "assets/img/bebidas/te-2.webp" },
-  { id: "cf2",  cat: "cafe", nm: "Café Americano",   precio: 3300, tags: ["pedido"], img: "assets/img/bebidas/americano-1.webp", desc: "Café de grano" },
+  { id: "cf8",  cat: "cafe", nm: "Té de Hoja",       precio: 2900, img: "assets/img/bebidas/te-2.webp" },
+  { id: "cf2",  cat: "cafe", nm: "Café Americano",   precio: 3300, img: "assets/img/bebidas/americano-1.webp", desc: "Café de grano" },
   { id: "cf3",  cat: "cafe", nm: "Café Espresso",    precio: 3000, img: "assets/img/bebidas/espresso-2.webp", desc: "Café de grano" },
   { id: "cf1",  cat: "cafe", nm: "Espresso Doble",   precio: 3600, img: "assets/img/bebidas/espresso-2.webp" },
   { id: "cf4",  cat: "cafe", nm: "Cappuccino",       precio: 3000, img: "assets/img/bebidas/cappuccino-2.webp" },
@@ -364,8 +364,8 @@ const MENU = [
   { id: "cf11", cat: "cafe", nm: "Nescafé chico",    precio: 2200 },
 
   /* ---------- JUGOS Y BEBIDAS ---------- */
-  { id: "b1",  cat: "jugos", nm: "Jugo de Mango",              precio: 4200, tags: ["pedido"], img: "assets/img/platos/jugo-mango.webp" },
-  { id: "b5",  cat: "jugos", nm: "Limonada Menta Jengibre",    precio: 4200, tags: ["pedido"], img: "assets/img/bebidas/limonada-menta-2.webp" },
+  { id: "b1",  cat: "jugos", nm: "Jugo de Mango",              precio: 4200, img: "assets/img/platos/jugo-mango.webp" },
+  { id: "b5",  cat: "jugos", nm: "Limonada Menta Jengibre",    precio: 4200, img: "assets/img/bebidas/limonada-menta-2.webp" },
   { id: "b17", cat: "jugos", nm: "Jugo de Maracuyá",           precio: 4200, img: "assets/img/bebidas/maracuya-1.webp" },
   { id: "b19", cat: "jugos", nm: "Chicha Morada", precio: 4000, img: "assets/img/platos/chicha-morada.webp", desc: "Maíz morado, clavo de olor, manzana verde, piña y anís estrellado" },
   { id: "b20", cat: "jugos", nm: "Blue Frozen", precio: 4200, img: "assets/img/platos/blue-frozen.webp", desc: "Hielo frappé, zumo de limón, una gota de curaçao, menta y hierba buena" },
@@ -380,7 +380,7 @@ const MENU = [
   { id: "b11", cat: "jugos", nm: "Red Bull",                   precio: 2800, img: "assets/img/platos/red-bull.webp", desc: "Normal, sandía o yellow" },
 
   /* ---------- JARRAS 1,5 L ---------- */
-  { id: "j3",  cat: "jarras", nm: "Jarra Limonada Menta Jengibre", precio: 16000, tags: ["pedido"] },
+  { id: "j3",  cat: "jarras", nm: "Jarra Limonada Menta Jengibre", precio: 16000, },
   { id: "j13", cat: "jarras", nm: "Jarra Limonada",            precio: 15500, img: "assets/img/bebidas/jarra-limonada-3.webp" },
   { id: "j1",  cat: "jarras", nm: "Jarra de Jugo Natural",     precio: 16500, img: "assets/img/platos/jarra-jugo.webp", desc: "Piña, maracuyá, Tres Marías, sandía o frutilla" },
   { id: "j2",  cat: "jarras", nm: "Jarra de Mango",            precio: 17000, desc: "Jugo natural de mango de Pica" },
@@ -388,9 +388,9 @@ const MENU = [
   { id: "j11", cat: "jarras", nm: "Jarra de Pisco Sour",       precio: 30000, img: "assets/img/platos/jarra-pisco-sour.webp", desc: "Pisco Tabernero, limón y azúcar flor" },
 
   /* ---------- SCHOP Y CERVEZAS ---------- */
-  { id: "c17", cat: "schop", nm: "Schop Estela 500 cc",        precio: 5500, tags: ["pedido"], img: "assets/img/bebidas/schop.webp" },
-  { id: "c16", cat: "schop", nm: "Schop Calafate 500 cc",      precio: 6500, tags: ["pedido"], img: "assets/img/bebidas/cerveza-ambar-3.webp" },
-  { id: "c15", cat: "schop", nm: "Schop Torobayo 500 cc",      precio: 6500, tags: ["pedido"], img: "assets/img/platos/schop-torobayo.webp" },
+  { id: "c17", cat: "schop", nm: "Schop Estela 500 cc",        precio: 5500, img: "assets/img/bebidas/schop.webp" },
+  { id: "c16", cat: "schop", nm: "Schop Calafate 500 cc",      precio: 6500, img: "assets/img/bebidas/cerveza-ambar-3.webp" },
+  { id: "c15", cat: "schop", nm: "Schop Torobayo 500 cc",      precio: 6500, img: "assets/img/platos/schop-torobayo.webp" },
   { id: "c18", cat: "schop", nm: "Schop Royal o Budweiser 500 cc", precio: 5500, img: "assets/img/bebidas/schop.webp" },
   { id: "c19", cat: "schop", nm: "Schop Corona 500 cc",        precio: 6500, img: "assets/img/bebidas/schop-3.webp" },
   { id: "c20", cat: "schop", nm: "Schop XL 1000 cc Estela",    precio: 10500, img: "assets/img/bebidas/schop.webp" },
@@ -405,7 +405,7 @@ const MENU = [
 
   /* ---------- MOJITOS ---------- */
   { id: "mj2", cat: "mojitos", nm: "Mojito de Sabores", precio: 8000, tags: ["pedido"], img: "assets/img/platos/mojito-frutilla.webp", desc: "Mango, maracuyá, frutos rojos o manzana jengibre" },
-  { id: "mj3", cat: "mojitos", nm: "Mojito Cubano",     precio: 8000, tags: ["pedido"], img: "assets/img/bebidas/mojito.webp", desc: "Havana Club, limón macerado, hierba buena y azúcar flor" },
+  { id: "mj3", cat: "mojitos", nm: "Mojito Cubano",     precio: 8000, img: "assets/img/bebidas/mojito.webp", desc: "Havana Club, limón macerado, hierba buena y azúcar flor" },
   { id: "mj7", cat: "mojitos", nm: "Mojito Honey",      precio: 9000, img: "assets/img/bebidas/mojito-2.webp", desc: "Jack Daniel's Honey, limón macerado, maracuyá, hierba buena y azúcar flor" },
   { id: "mj6", cat: "mojitos", nm: "Mojito Jäger",      precio: 9000, img: "assets/img/bebidas/mojito-2.webp", desc: "Jägermeister, limón macerado, hierba buena y azúcar flor" },
   { id: "mj8", cat: "mojitos", nm: "Mojito Irlandés",   precio: 9000 },
@@ -414,7 +414,7 @@ const MENU = [
 
   /* ---------- SOUR Y CATEDRALES ---------- */
   { id: "so7",  cat: "sours", nm: "Pisco Sour Peruano (Barsol)", precio: 6500, tags: ["pedido"], img: "assets/img/platos/pisco-sour.webp" },
-  { id: "so12", cat: "sours", nm: "Catedral Peruano (Barsol)",  precio: 11000, tags: ["pedido"] },
+  { id: "so12", cat: "sours", nm: "Catedral Peruano (Barsol)",  precio: 11000, },
   { id: "so1",  cat: "sours", nm: "Sour de la Casa Doña Filomena", precio: 7000, tags: ["casa"], desc: "Pisco macerado en granadina, toque de maracuyá y hierba buena" },
   { id: "so8",  cat: "sours", nm: "Pisco Sour Nacional",        precio: 5500, img: "assets/img/bebidas/pisco-sour.webp" },
   { id: "so4",  cat: "sours", nm: "Sour Macerado",              precio: 6000, img: "assets/img/bebidas/pisco-sour.webp", desc: "Pisco quebranta macerado; consulta los sabores" },
@@ -433,8 +433,8 @@ const MENU = [
 
   /* ---------- COCTELERÍA ---------- */
   { id: "ct1",  cat: "cocteles", nm: "Filomena Pasión",   precio: 10000, tags: ["casa"], img: "assets/img/platos/filomena-pasion.webp", desc: "El cóctel de la casa: Mal Paso, Malibú, licor de melón, maracuyá y limón" },
-  { id: "ct3",  cat: "cocteles", nm: "Tinto Cavancha",    precio: 7500,  tags: ["pedido"], img: "assets/img/platos/tinto-cavancha.webp", desc: "Vino tinto, vodka, Sprite, limón y frutos dulces" },
-  { id: "ct8",  cat: "cocteles", nm: "Ramazzotti",        precio: 7500,  tags: ["pedido"], img: "assets/img/platos/ramazzotti.webp", desc: "Ramazzotti, naranja y espumante brut" },
+  { id: "ct3",  cat: "cocteles", nm: "Tinto Cavancha",    precio: 7500,  img: "assets/img/platos/tinto-cavancha.webp", desc: "Vino tinto, vodka, Sprite, limón y frutos dulces" },
+  { id: "ct8",  cat: "cocteles", nm: "Ramazzotti",        precio: 7500,  img: "assets/img/platos/ramazzotti.webp", desc: "Ramazzotti, naranja y espumante brut" },
   { id: "ct6",  cat: "cocteles", nm: "Marilyn Monroe",    precio: 9500,  img: "assets/img/platos/marilyn-monroe.webp", desc: "Vodka, piña o frutilla, leche condensada y crema de coco" },
   { id: "ct4",  cat: "cocteles", nm: "El Santo",          precio: 8500,  desc: "Absolut Pears, pepino, maracuyá y St. Germain", img: "assets/img/bebidas/el-santo.webp" },
   { id: "ct7",  cat: "cocteles", nm: "Piña Colada",       precio: 8000,  img: "assets/img/platos/pina-colada.webp", desc: "Ron blanco, fruta a elección, crema de coco y leche condensada" },
@@ -620,7 +620,7 @@ const EMPLEOS = [
   { id: "garzon", sede: "peninsula", destacado: true, titulo: "Garzón / Garzona part-time", jornada: "Part-time · fines de semana",
     desc: "Eres la cara de Filomena en el salón y la terraza: recibes a los clientes, recomiendas la carta y te aseguras de que se vayan felices.",
     funciones: ["Tomar pedidos y llevarlos a la mesa", "Recomendar platos, tragos y postres", "Cobrar y mantener tu sector ordenado"],
-    req: ["Buena onda y buena presencia", "Disponibilidad viernes, sábado y/o domingo", "Sin experiencia: te capacitamos"], activo: true },
+    req: ["Buena onda y ganas de atender bien", "Disponibilidad viernes, sábado y/o domingo", "Sin experiencia: te capacitamos"], activo: true },
   { id: "garzon-semana", sede: "peninsula", destacado: true, titulo: "Garzón / Garzona part-time", jornada: "Part-time · tarde y noche en semana",
     desc: "Turnos de tarde y noche de domingo a jueves, compatibles con clases de mañana. Atiendes salón y terraza en el horario de Happy Hour y cena.",
     funciones: ["Atención de mesas en salón y terraza", "Tomar pedidos de comida y tragos", "Apoyar en cierre y orden del salón"],
