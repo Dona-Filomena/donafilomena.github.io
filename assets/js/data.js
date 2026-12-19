@@ -610,7 +610,7 @@ const SEDES = [
   { id: "tangelo", nombre: "Tangelo · Pastelería & Cafetería", img: "assets/img/tangelo/mil-hojas.webp",
     dir: "Península de Cavancha, junto a Doña Filomena",
     tipo: "Pastelería y cafetería",
-    horario: "Turnos de mañana y tarde",
+    horario: "Abre de 13:30 a 21:00",
     turnos: "Ambiente tranquilo, perfecto para tu primer trabajo. Part-time de tarde y fines de semana.",
     desc: "Tortas, porciones, café de grano y encargos para eventos. Aprendes atención de vitrina, caja, café y manejo de pedidos por WhatsApp." }
 ];
