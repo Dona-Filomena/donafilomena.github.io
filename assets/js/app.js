@@ -459,8 +459,8 @@
     if (typeof TANGELO === "undefined" || !$("#tgForm")) return;
     $("#tgSabores").textContent = TANGELO.sabores.join(" · ");
     $("#tgSabor").innerHTML = TANGELO.sabores.map(x => `<option>${esc(x)}</option>`).join("");
-    const f = $("#tgFecha"), d = new Date(); d.setDate(d.getDate() + 1);
-    f.min = d.toISOString().slice(0, 10);
+    const f = $("#tgFecha"), [y, m, dd] = hoyCL().split("-").map(Number);
+    f.min = new Date(Date.UTC(y, m - 1, dd + 1)).toISOString().slice(0, 10); // mañana en hora de Chile
     const c = store.get("df-cliente", {});
     if (c.nombre) $("#tgNombre").value = c.nombre;
     if (c.tel) $("#tgTel").value = c.tel;
