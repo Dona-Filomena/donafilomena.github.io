@@ -301,3 +301,21 @@ body.mn{color-scheme:dark}
   -webkit-box-shadow:0 0 0 1000px var(--bg-2) inset;box-shadow:0 0 0 1000px var(--bg-2) inset;
 }
 .mn .field.err input:-webkit-autofill,.mn .field.err textarea:-webkit-autofill{border-color:var(--red)}
+
+/* celulares chicos (≤ 400 px): que el encabezado quepa sin ensanchar la página */
+@media (max-width:400px){
+  .hdr{gap:8px}
+  .hdr-actions{gap:6px}
+  .hdr .brand{flex-shrink:1;min-width:0;gap:8px}
+  .hdr .brand-mark{width:36px;height:36px}
+  .hdr .brand-txt b{font-size:17px;white-space:nowrap}
+  .hdr-pedir{padding:9px 12px;font-size:13px}
+  .burger,.cart-btn{width:40px;height:40px}
+  .mn-hdr-in{gap:10px}
+  .mn-brand{flex-shrink:1;min-width:0}
+  .mn-brand > *{min-width:0}
+  .mn-brand img{width:34px;height:34px}
+  .mn-brand b{font-size:16px;white-space:nowrap}
+  .mn-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mn-cta{padding:9px 12px;font-size:13px}
+}
