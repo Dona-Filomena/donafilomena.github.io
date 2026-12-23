@@ -24,8 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261221">
-<link rel="stylesheet" href="assets/css/paginas.css?v=20261221">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261223">
+<link rel="stylesheet" href="assets/css/paginas.css?v=20261223">
 <script type="application/ld+json">
 [{
   "@context":"https://schema.org","@type":"Restaurant","name":"Doña Filomena Península",
@@ -69,8 +69,8 @@
   </a>
 
   <nav class="nav" aria-label="Principal">
-    <a href="carta.html">Carta</a>
     <a href="pedir.html">Pedir</a>
+    <a href="carta.html">Carta</a>
     <a href="#locales">Locales</a>
     <a href="#tangelo">Tangelo</a>
     <a href="trabaja.html">Trabaja con nosotros</a>
@@ -85,8 +85,9 @@
 
 <!-- Menú móvil -->
 <div class="mnav" id="mnav" aria-hidden="true">
-  <a href="carta.html">Carta (en el local)</a>
   <a href="pedir.html">Pedir delivery o retiro</a>
+  <a href="pedir.html#c-horno">Pedir empanadas</a>
+  <a href="carta.html">Carta (en el local)</a>
   <a href="#locales">Locales</a>
   <a href="#tangelo">Tangelo</a>
   <a href="trabaja.html">Trabaja con nosotros</a>
@@ -97,23 +98,31 @@
 <main>
 
 <!-- HERO -->
-<section class="hero" id="inicio">
+<section class="hero hero-emp" id="inicio">
   <div class="hero-bg" id="heroBg" aria-hidden="true">
     <img class="on" src="assets/img/platos/empanadas-horno.webp" alt="" width="1000" height="667" fetchpriority="high">
-    <img src="assets/img/platos/jardin-del-mar.webp" alt="" width="750" height="1000" loading="lazy">
-    <img src="assets/img/pizza.webp" alt="" width="646" height="428" loading="lazy">
-    <img src="assets/img/platos/barra-mojito-michelada.webp" alt="" width="800" height="1000" loading="lazy">
   </div>
   <div class="hero-inner" id="heroArt">
     <div class="hero-copy">
     <p class="eyebrow"><span class="dot" id="heroDot"></span><span id="heroStatus">Cocina nortina · Iquique</span></p>
     <h1><span>La empanada</span><span>que <em>conquistó</em></span><span>Iquique</span></h1>
-    <p class="lead">Empanadas premiadas, pizzas a la piedra, pescados del Pacífico y una barra que no perdona. ¿Estás en el local? Mira la carta. ¿En tu casa? Pide delivery o retiro por WhatsApp.</p>
-    <div class="hero-ctas">
-      <a href="carta.html" class="btn btn-primary">Ver la carta
+    <p class="lead">Empanadas premiadas, de horno y fritas, recién hechas. Elige, envía tu pedido por WhatsApp y listo: <b id="empLeadEntrega">delivery gratis en Península</b> o retiro en el local.</p>
+
+    <!-- ANUNCIO EMPANADAS (datos en data.js → ANUNCIO_EMPANADAS) -->
+    <div class="emp-pick" id="empPick" hidden>
+      <div class="emp-pick-hd">
+        <p class="emp-pick-tt"><span aria-hidden="true">🥟</span> <span id="empTitulo">Pide tus empanadas al tiro</span></p>
+        <a href="pedir.html#c-fritas" class="emp-pick-all">Ver todas</a>
+      </div>
+      <ul class="emp-list" id="empList"><!-- render JS --></ul>
+      <a class="btn btn-primary emp-go" id="empGo" href="pedir.html#c-horno">Pedir empanadas
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a href="pedir.html" class="btn btn-ghost">Pedir delivery o retiro</a>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="pedir.html" class="btn btn-ghost">Ver toda la carta y pedir</a>
+      <a href="carta.html" class="hero-link">¿Estás en el local? Carta para la mesa →</a>
     </div>
     <ul class="trust">
       <li><b>4,2★</b><span>+2.300 opiniones en Google</span></li>
@@ -135,17 +144,13 @@
 
 <!-- ELIGE: tres entradas -->
 <section class="elige" id="elige" aria-label="¿Qué quieres hacer?">
-  <a href="carta.html">
-    <img src="assets/img/platos/empanadas-horno.webp" alt="" loading="lazy">
-    <small>Estoy en el local</small><b>Ver la carta</b><span>Platos con fotos y descripciones, para elegir en la mesa.</span><i>Abrir carta →</i>
-  </a>
   <a href="pedir.html">
-    <img src="assets/img/pizza.webp" alt="" loading="lazy">
-    <small>Delivery o retiro</small><b>Pedir online</b><span>Arma tu pedido y envíalo por WhatsApp. Delivery gratis en Península.</span><i>Hacer mi pedido →</i>
+    <img src="assets/img/platos/empanadas-horno.webp" alt="" loading="lazy">
+    <small>Delivery o retiro</small><b>Pedir online</b><span>Empanadas, pizzas y toda la carta. Delivery gratis en Península.</span><i>Hacer mi pedido →</i>
   </a>
-  <a href="trabaja.html">
+  <a href="carta.html">
     <img src="assets/img/terraza.webp" alt="" loading="lazy">
-    <small>Únete al equipo</small><b>Trabaja con nosotros</b><span>Buscamos garzones part-time. Puestos en Península, Zofri y Tangelo.</span><i>Ver puestos →</i>
+    <small>Estoy en el local</small><b>Ver la carta</b><span>Platos con fotos y descripciones, para elegir en la mesa.</span><i>Abrir carta →</i>
   </a>
 </section>
 
@@ -371,6 +376,12 @@
   <p class="ftr-bottom">© <span id="yr"></span> Doña Filomena · Hecho con cariño en Cavancha · <a href="trabaja.html">Trabaja con nosotros</a> · <a href="trabaja.html#empresas">Empresas</a> · <a href="creditos.html">Créditos de fotos</a></p>
 </footer>
 
+<!-- Barra de pedido (portada) -->
+<a class="fbar home-bar" id="homeBar" href="pedir.html#c-horno" aria-label="Pedir empanadas">
+  <span class="fbar-l"><span class="fbar-n" id="homeBarN">🥟</span><span id="homeBarTxt">Pedir empanadas</span></span>
+  <span class="fbar-t" id="homeBarT">→</span>
+</a>
+
 <!-- WhatsApp flotante -->
 <a class="wa-float" id="waFloat" href="https://wa.me/56999780334" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -378,7 +389,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/data.js?v=20261219e"></script>
-<script src="assets/js/app.js?v=20261221"></script>
+<script src="assets/js/data.js?v=20261223"></script>
+<script src="assets/js/app.js?v=20261223"></script>
 </body>
 </html>

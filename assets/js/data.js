@@ -658,3 +658,17 @@ const EMPLEOS = [
     funciones: ["Preparar café de grano y bebidas", "Armar porciones y pedidos para llevar", "Reponer y ordenar la vitrina"],
     req: ["Ganas de aprender café", "Disponibilidad fines de semana"], activo: true }
 ];
+
+/* ============================================================
+   ANUNCIO DE EMPANADAS (arriba en la portada)
+   - activo: false = el anuncio se oculta
+   - items: ids de MENU (arriba en este archivo). Nombre y precio
+     salen solos de la carta: si cambias un precio allá, cambia acá.
+   - El cliente suma empanadas con + y la barra de abajo lo lleva
+     directo a su pedido en pedir.html.
+   ============================================================ */
+const ANUNCIO_EMPANADAS = {
+  activo: true,
+  titulo: "Pide tus empanadas al tiro",
+  items: ["eh1", "ef1", "eh5", "se0"]   // Pino horno · Camarón queso frita · Pastel de choclo horno · Promo 6 Sin Envidia
+};

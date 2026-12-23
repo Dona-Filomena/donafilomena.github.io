@@ -617,9 +617,78 @@
     sec.hidden = false;
   }
 
+
+  /* ---------- portada: anuncio de empanadas y barra de pedido ---------- */
+  function initEmpanadas() {
+    const box = $("#empPick"), bar = $("#homeBar");
+    if (!box || typeof ANUNCIO_EMPANADAS === "undefined") return;
+    const A = ANUNCIO_EMPANADAS;
+    const ids = (A.items || []).filter(id => ITEM[id]);
+    if (!A.activo || !ids.length) { box.hidden = true; return; }
+    if (A.titulo) $("#empTitulo").textContent = A.titulo;
+    const TIPO = { horno: "De horno", fritas: "Frita", sinenvidia: "Sin Envidia · de horno" };
+    const qty = id => state.cart[id] || 0;
+    const ctl = id => qty(id)
+      ? `<span class="step" role="group" aria-label="Cantidad de ${esc(ITEM[id].nm)}"><button type="button" data-emp-dec="${id}" aria-label="Quitar uno">−</button><b aria-live="polite">${qty(id)}</b><button type="button" data-emp-inc="${id}" aria-label="Agregar uno">+</button></span>`
+      : `<button type="button" class="add" data-emp-inc="${id}" aria-label="Agregar ${esc(nombreItem(ITEM[id]))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>`;
+    const pinta = () => {
+      $("#empList").innerHTML = ids.map(id => {
+        const it = ITEM[id];
+        return `<li><span class="emp-nm"><small>${TIPO[it.cat] || ""}${(it.tags || []).includes("pedido") ? " · Más pedida" : ""}</small><b>${esc(it.nm)}</b></span>
+          <span class="emp-pr">${it.precio == null ? "Consultar" : fmt(it.precio)}</span><span class="emp-ctl">${ctl(id)}</span></li>`;
+      }).join("");
+      const L = Object.entries(state.cart).filter(([id, q]) => ITEM[id] && q > 0);
+      const n = L.reduce((s, [, q]) => s + q, 0), sub = L.reduce((s, [id, q]) => s + (ITEM[id].precio || 0) * q, 0);
+      const go = $("#empGo");
+      if (n) {
+        go.href = "pedir.html#pedido";
+        go.firstChild.textContent = `Ver mi pedido · ${fmt(sub)} `;
+      } else {
+        go.href = "pedir.html#c-horno";
+        go.firstChild.textContent = "Pedir empanadas ";
+      }
+      if (bar) {
+        bar.href = n ? "pedir.html#pedido" : "pedir.html#c-horno";
+        bar.setAttribute("aria-label", n ? `Ver mi pedido, ${n} productos, ${fmt(sub)}` : "Pedir empanadas");
+        $("#homeBarN").textContent = n ? n : "🥟";
+        $("#homeBarTxt").textContent = n ? "Ver mi pedido" : "Pedir empanadas";
+        $("#homeBarT").textContent = n ? fmt(sub) : "→";
+        bar.classList.toggle("lleno", n > 0);
+      }
+    };
+    const setQ = (id, q) => {
+      if (q > 0) state.cart[id] = q; else delete state.cart[id];
+      store.set("df-cart", state.cart);
+      pinta(); muestraBar();
+    };
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.empInc) { const id = b.dataset.empInc; setQ(id, qty(id) + 1); if (qty(id) === 1) toast(`Agregado: ${nombreItem(ITEM[id])}`); }
+      else if (b.dataset.empDec) { const id = b.dataset.empDec; setQ(id, qty(id) - 1); }
+    });
+    // barra: aparece al bajar más allá del anuncio, o siempre que haya algo en el pedido
+    const muestraBar = () => {
+      if (!bar) return;
+      const n = Object.values(state.cart).some(q => q > 0);
+      const pasado = box.getBoundingClientRect().bottom < 0;
+      const on = n || pasado;
+      bar.classList.toggle("on", on);
+      document.body.classList.toggle("has-cart", on);
+    };
+    addEventListener("scroll", muestraBar, { passive: true });
+    // al volver desde pedir.html con el botón atrás, el pedido pudo cambiar
+    addEventListener("pageshow", () => {
+      state.cart = Object.fromEntries(Object.entries(store.get("df-cart", {})).filter(([id, q]) => ITEM[id] && q > 0));
+      pinta(); muestraBar();
+    });
+    box.hidden = false;
+    pinta(); muestraBar();
+  }
+
   $("#statCarta").textContent = "+" + Math.floor(MENU.length / 10) * 10;
   $("#waFloat").href = waLink(LOCAL.whatsapp);
 
+  initEmpanadas();
   renderEventos();
   renderLocales();
   renderReviews();

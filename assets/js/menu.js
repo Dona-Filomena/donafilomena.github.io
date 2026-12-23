@@ -375,4 +375,6 @@
   onScroll();
   // abrir ficha o categoría desde la URL: carta.html#c-postres
   if (location.hash.startsWith("#c-")) setTimeout(() => { const s = $(location.hash); if (s) s.scrollIntoView(); }, 80);
+  // desde el anuncio de empanadas de la portada: pedir.html#pedido abre el pedido listo para enviar
+  if (PEDIR && location.hash === "#pedido" && cantidad() > 0) setTimeout(openCart, 120);
 })();
