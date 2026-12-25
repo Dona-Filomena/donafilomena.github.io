@@ -22,6 +22,14 @@
   const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
   const hm = min => { const m = ((min % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
   const waLink = (num, txt) => `https://wa.me/${num}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
+  // Abre WhatsApp una sola vez. window.open con "noopener" siempre devuelve null, así que el
+  // respaldo anterior (location.href) abría WhatsApp dos veces. En celular se abre en la misma pestaña.
+  const abrirWA = url => {
+    const tactil = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    if (tactil) { location.href = url; return; }
+    const w = window.open(url, "_blank");
+    if (w) { try { w.opener = null; } catch (e) { /* nada */ } } else location.href = url;
+  };
   const telOk = t => String(t).replace(/\D/g, "").length >= 8;
   const nombreItem = it => {
     const pre = CAT[it.cat].pre;
@@ -308,8 +316,7 @@
       cantidad: L.reduce((a, l) => a + l.q, 0), total: total(), acepta: $("#fAcepta").checked
     });
     const url = waLink(LOCAL.whatsapp, m);
-    const w = window.open(url, "_blank", "noopener");
-    if (!w) location.href = url;
+    abrirWA(url);
   }
 
   /* ---------- toast ---------- */
@@ -333,7 +340,7 @@
     else if (d.open) { openPM(d.open); }
     else if (d.modo) { setModo(d.modo); }
     else if ("closeCart" in d) { closeCart(); }
-    else if ("waAsk" in d) { e.preventDefault(); window.open(waLink(LOCAL.whatsapp, `Hola, ¿tienen "${state.q}"?`), "_blank", "noopener"); }
+    else if ("waAsk" in d) { e.preventDefault(); abrirWA(waLink(LOCAL.whatsapp, `Hola, ¿tienen "${state.q}"?`)); }
   });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") { closePM(); if (PEDIR) closeCart(); }

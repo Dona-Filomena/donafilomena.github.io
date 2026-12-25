@@ -32,6 +32,14 @@
     } catch {}
   };
   const waLink = (num, txt) => `https://wa.me/${num}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
+  // Abre WhatsApp una sola vez. window.open con "noopener" siempre devuelve null, así que el
+  // respaldo anterior (location.href) abría WhatsApp dos veces. En celular se abre en la misma pestaña.
+  const abrirWA = url => {
+    const tactil = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    if (tactil) { location.href = url; return; }
+    const w = window.open(url, "_blank");
+    if (w) { try { w.opener = null; } catch (e) { /* nada */ } } else location.href = url;
+  };
   // "Empanada de horno" + "Pino": los nombres se repiten entre categorías
   const nombreItem = it => {
     const pre = CAT[it.cat].pre;
@@ -404,8 +412,7 @@
       acepta: $("#fAcepta").checked
     });
     const url = waLink(LOCAL.whatsapp, m);
-    const w = window.open(url, "_blank", "noopener");
-    if (!w) location.href = url;
+    abrirWA(url);
   }
 
   /* ---------- navegación de la carta ---------- */
@@ -483,8 +490,7 @@
       m += `*Nombre:* ${nombre}\n*WhatsApp:* ${tel}\n\n_Encargo hecho en la web. Quedo atento/a al precio y la confirmación._`;
       registrar({ local: "Tangelo", nombre, tel, dir, entrega: modo, productos: `Torta ${sabor} (${tam})`, cantidad: 1, total: "", fechaEntrega: fecha, nota, acepta: $("#tgAcepta").checked });
       const url = waLink(TANGELO.whatsapp, m);
-      const w = window.open(url, "_blank", "noopener");
-      if (!w) location.href = url;
+      abrirWA(url);
     });
   }
 
@@ -502,7 +508,7 @@
     else if (d.gotoCat && HAS_MENU) { e.preventDefault(); irACat(d.gotoCat); }
     else if (t.closest("#ubicTabs") && d.local) { renderUbic(d.local); }
     else if ("closeCart" in d) { closeCart(); }
-    else if ("waAsk" in d) { e.preventDefault(); window.open(waLink(LOCAL.whatsapp, `Hola, ¿tienen "${state.q}"?`), "_blank", "noopener"); }
+    else if ("waAsk" in d) { e.preventDefault(); abrirWA(waLink(LOCAL.whatsapp, `Hola, ¿tienen "${state.q}"?`)); }
   });
 
   $("#cartBtn")?.addEventListener("click", openCart);

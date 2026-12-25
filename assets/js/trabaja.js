@@ -8,6 +8,14 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const waLink = (num, txt) => `https://wa.me/${num}${txt ? "?text=" + encodeURIComponent(txt) : ""}`;
+  // Abre WhatsApp una sola vez. window.open con "noopener" siempre devuelve null, así que el
+  // respaldo anterior (location.href) abría WhatsApp dos veces. En celular se abre en la misma pestaña.
+  const abrirWA = url => {
+    const tactil = window.matchMedia && matchMedia("(pointer: coarse)").matches;
+    if (tactil) { location.href = url; return; }
+    const w = window.open(url, "_blank");
+    if (w) { try { w.opener = null; } catch (e) { /* nada */ } } else location.href = url;
+  };
   const jobs = EMPLEOS.filter(j => j.activo).sort((x, y) => (y.destacado ? 1 : 0) - (x.destacado ? 1 : 0));
   const SEDE = Object.fromEntries(SEDES.map(x => [x.id, x]));
   const corto = id => ({ peninsula: "Península", zofri: "Zofri", tangelo: "Tangelo" }[id] || id);
@@ -95,7 +103,7 @@
     e.preventDefault();
     const m = mensaje(); if (!m) return;
     const url = waLink(c.whatsapp, m.txt);
-    const w = window.open(url, "_blank", "noopener"); if (!w) location.href = url;
+    abrirWA(url);
   });
   $("#tjMailBtn").addEventListener("click", () => {
     const m = mensaje(); if (!m || !c.correo) return;
@@ -138,7 +146,7 @@
       e.preventDefault();
       const m = b2bMsg(); if (!m) return;
       const url = waLink(E.whatsapp, m.txt);
-      const w = window.open(url, "_blank", "noopener"); if (!w) location.href = url;
+      abrirWA(url);
     });
     $("#b2bMailBtn").addEventListener("click", () => {
       const m = b2bMsg(); if (!m || !E.correo) return;
