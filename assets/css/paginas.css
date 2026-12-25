@@ -316,7 +316,6 @@ body.mn{color-scheme:dark}
   .mn-brand > *{min-width:0}
   .mn-brand img{width:34px;height:34px}
   .mn-brand b{font-size:16px;white-space:nowrap}
-  .mn-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mn-cta{padding:9px 12px;font-size:13px}
 }
 
@@ -370,6 +369,13 @@ body.mn{color-scheme:dark}
   .hero-emp .hero-copy > *{grid-column:1}
   .hero-emp .hero-copy > .emp-pick{grid-column:2;grid-row:1 / span 6;align-self:center;margin:0;max-width:none}
   .hero-emp h1{font-size:clamp(64px,8vw,118px)}
+}
+
+/* celular: el estado del local (p. ej. "Cerrado por Navidad · abre mañana 12:00") no empuja el botón Pedir fuera de la pantalla */
+@media (max-width:759px){
+  .mn-brand{flex-shrink:1;min-width:0}
+  .mn-brand > *{min-width:0}
+  .mn-brand small{flex-wrap:wrap;line-height:1.25;column-gap:6px}
 }
 
 /* Aviso de cierre por feriado (data.js → CIERRES) */
