@@ -64,31 +64,53 @@
   function ahoraCL() {
     try {
       const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Santiago", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+        timeZone: "America/Santiago", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
       }).formatToParts(new Date()).map(x => [x.type, x.value]));
       const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday);
-      return { day, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
+      return { day, min: (Number(p.hour) % 24) * 60 + Number(p.minute), ymd: `${p.year}-${p.month}-${p.day}` };
     } catch {
-      const d = new Date(); return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes() };
+      const d = new Date(), z = n => String(n).padStart(2, "0");
+      return { day: d.getDay(), min: d.getHours() * 60 + d.getMinutes(), ymd: `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}` };
     }
   }
 
   function estado(loc) {
-    const { day, min } = ahoraCL();
-    const H = loc.horario;
-    const ayer = H[(day + 6) % 7];
-    if (ayer) { const c = toMin(ayer[1]); if (c > 1440 && min < c - 1440) return { open: true, txt: `Abierto ahora · cierra ${hm(c)}` }; }
-    const hoy = H[day];
+    const { day, min, ymd } = ahoraCL(), H = loc.horario;
+    const ayer = H[(day + 6) % 7], hoyC = cierreDe(loc.id, ymd);
+    if (ayer && !cierreDe(loc.id, ymd && sumaDias(ymd, -1))) { const c = toMin(ayer[1]); if (c > 1440 && min < c - 1440) return { open: true, txt: `Abierto ahora · cierra ${hm(c)}` }; }
+    const hoy = hoyC ? null : H[day];
     if (hoy) {
       const o = toMin(hoy[0]), c = toMin(hoy[1]);
       if (min >= o && min < c) return { open: true, txt: `Abierto ahora · cierra ${hm(c)}` };
       if (min < o) return { open: false, txt: `Cerrado · abre hoy ${hm(o)}` };
     }
+    const pre = hoyC ? `Cerrado por ${hoyC.motivo}` : "Cerrado";
     for (let i = 1; i <= 7; i++) {
       const d = (day + i) % 7;
-      if (H[d]) return { open: false, txt: `Cerrado · abre ${i === 1 ? "mañana" : "el " + DIAS[d]} ${H[d][0]}` };
+      if (H[d] && !cierreDe(loc.id, ymd && sumaDias(ymd, i))) return { open: false, txt: `${pre} · abre ${i === 1 ? "mañana" : "el " + DIAS[d]} ${H[d][0]}` };
     }
-    return { open: false, txt: "Cerrado" };
+    return { open: false, txt: pre };
+  }
+
+  /* ---------- cierres especiales (data.js → CIERRES) ---------- */
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const sumaDias = (ymd, n) => { const [y, m, d] = ymd.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10); };
+  const cierreDe = (locId, ymd) => (typeof CIERRES === "undefined" || !ymd) ? null :
+    CIERRES.find(c => c.fecha === ymd && (!c.locales || c.locales.includes(locId))) || null;
+  function avisoCierre() {
+    if (typeof CIERRES === "undefined" || document.getElementById("avisoCierre")) return;
+    const { ymd } = ahoraCL(); if (!ymd) return;
+    const c = CIERRES.filter(x => x.fecha >= ymd && (x.avisoDesde || x.fecha) <= ymd).sort((a, b) => a.fecha < b.fecha ? -1 : 1)[0];
+    if (!c) return;
+    const [y, m, d] = c.fecha.split("-").map(Number), wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const quien = c.locales && c.locales.length === 1 && typeof LOCALES !== "undefined" && LOCALES[c.locales[0]] ? ` en ${LOCALES[c.locales[0]].corto}` : "";
+    const txt = c.fecha === ymd
+      ? `Hoy ${d} de ${MESES[m - 1]} estamos cerrados${quien} por ${c.motivo}. Puedes dejar tu pedido por WhatsApp y te respondemos al abrir.`
+      : `El ${DIAS[wd]} ${d} de ${MESES[m - 1]} cerramos${quien} por ${c.motivo}.`;
+    const el = document.createElement("div");
+    el.id = "avisoCierre"; el.className = "aviso-cierre"; el.setAttribute("role", "status");
+    el.textContent = txt;
+    document.body.prepend(el);
   }
 
   function happyHour() {
@@ -700,6 +722,7 @@
   renderReviews();
   renderIG();
   renderHH();
+  avisoCierre();
   renderHeroStatus();
   if (HAS_MENU) { renderFavs(); renderMenu(); }
   renderDulce();

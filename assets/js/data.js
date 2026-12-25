@@ -65,6 +65,18 @@ const LOCALES = {
   }
 };
 
+/* ============================================================
+   CIERRES ESPECIALES (feriados)
+   - fecha: AAAA-MM-DD, hora de Chile. Ese día el local sale "Cerrado por <motivo>".
+   - locales: ids de LOCALES que cierran ese día.
+   - avisoDesde: desde qué día aparece el aviso arriba de la web.
+   - Pasada la fecha, el aviso y el cierre se quitan solos.
+   ============================================================ */
+const CIERRES = [
+  { fecha: "2026-12-25", motivo: "Navidad", locales: ["peninsula", "zofri"], avisoDesde: "2026-12-22" },
+  { fecha: "2027-01-01", motivo: "Año Nuevo", locales: ["peninsula", "zofri"], avisoDesde: "2026-12-28" }
+];
+
 /* Happy Hour (Península) */
 const HAPPY_HOUR = {
   dias: [1, 2, 3], desde: "13:00", hasta: "19:00",

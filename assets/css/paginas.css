@@ -371,3 +371,7 @@ body.mn{color-scheme:dark}
   .hero-emp .hero-copy > .emp-pick{grid-column:2;grid-row:1 / span 6;align-self:center;margin:0;max-width:none}
   .hero-emp h1{font-size:clamp(64px,8vw,118px)}
 }
+
+/* Aviso de cierre por feriado (data.js → CIERRES) */
+.aviso-cierre{position:relative;z-index:200;padding:10px 16px;background:#D3202E;color:#fff;font-weight:700;font-size:14.5px;line-height:1.35;text-align:center}
+@media (min-width:760px){.aviso-cierre{font-size:15px;padding:10px 24px}}
